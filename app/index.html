@@ -1327,7 +1327,11 @@ const vals=r=>r?.payload?.values||r?.payload?.content?.values||r?.payload?.struc
   db.doc('cfg/inbox').onSnapshot(s=>{inboxDone={...(s.exists?s.data().done:{})};renderInbox()},()=>{});
   let checked=false;
   db.doc('cfg/hist').onSnapshot(s=>{hist=s.exists?{...s.data()}:{};renderAll()},()=>{hist={}});
-  db.collection('tx').onSnapshot(s=>{months={};for(const d of s.docs)months[d.id]=d.data();reconcile();if(!s.metadata.fromCache){txLoaded=true;setTimeout(runRecurring,800);setTimeout(runAutoBackup,5000)}renderAll();renderInbox();
+  // The store may keep marking a large collection fromCache and never send a confirmed copy, so after a
+  // short wait treat what arrived as loaded. Safe for recurring payments: each has a fixed id, and saving
+  // re-reads the stored month and replaces that id, so a payment is never written twice.
+  let txFallT=null;const txReady=()=>{if(txLoaded)return;txLoaded=true;clearTimeout(txFallT);setTimeout(runRecurring,800);setTimeout(runAutoBackup,5000)};
+  db.collection('tx').onSnapshot(s=>{months={};for(const d of s.docs)months[d.id]=d.data();reconcile();if(!s.metadata.fromCache)txReady();else if(!txLoaded&&!txFallT)txFallT=setTimeout(txReady,8000);renderAll();renderInbox();
     if(!checked&&!s.metadata.fromCache){checked=true;if(s.empty)offerImport()}},e=>{$('#status').textContent=T('تعذّر تحميل العمليات (')+e.code+')'});
 })();
 async function offerImport(){
