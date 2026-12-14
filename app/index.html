@@ -241,6 +241,32 @@ h3.sec{font-size:15px;color:var(--mute);margin:22px 4px 8px;font-weight:600}h3.s
 button.go{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:700;min-height:54px;border-radius:16px;font-size:17px}
 #homeAddAcc{min-height:42px;border-radius:14px}
 
+
+/* ---------- Glass design (Liquid Glass / One UI style) ----------
+   Floating capsule bar, frosted header and sheets, rounder cards. Falls back to solid colours where the
+   browser can't blur, when the system asks for less transparency, or on low-memory phones (.noglass). */
+:root{--glass:color-mix(in srgb,var(--card) 64%,transparent);--glassb:light-dark(rgba(255,255,255,.65),rgba(255,255,255,.10));--gshadow:0 12px 34px light-dark(rgba(16,38,27,.16),rgba(0,0,0,.45));--blur:blur(22px) saturate(175%)}
+body{background:radial-gradient(900px 520px at 85% -8%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 70%),radial-gradient(700px 480px at -10% 40%,color-mix(in srgb,var(--sky) 14%,transparent),transparent 70%),var(--bg);background-attachment:fixed}
+.card{border-radius:26px;background:color-mix(in srgb,var(--card) 90%,transparent);border-color:color-mix(in srgb,var(--line) 70%,transparent);box-shadow:0 1px 0 var(--glassb) inset,0 6px 22px light-dark(rgba(16,38,27,.06),rgba(0,0,0,.25))}
+header.top{border-radius:0 0 34px 34px;box-shadow:0 10px 30px light-dark(rgba(15,90,55,.25),rgba(0,0,0,.4))}
+body.inner header.top{position:sticky;top:0;z-index:7;background:color-mix(in srgb,var(--sky) 80%,transparent);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border-bottom:1px solid rgba(255,255,255,.14)}
+.bnav{inset-inline:max(14px,calc((100vw - 560px)/2));bottom:calc(12px + env(safe-area-inset-bottom));padding:6px 8px;border-radius:32px;border:1px solid var(--glassb);border-top-color:var(--glassb);background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--gshadow),0 1px 0 var(--glassb) inset}
+.bnav a{min-height:52px;border-radius:24px;transition:background .2s,color .2s}
+.bnav a[aria-current=page]:not(.fab){background:color-mix(in srgb,var(--acc) 16%,transparent)}
+.bnav .fab{width:58px;height:58px;min-height:58px;border-radius:50%;margin-top:-22px;box-shadow:0 10px 24px color-mix(in srgb,var(--acc) 45%,transparent),0 0 0 5px var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+main{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+.toast{bottom:calc(104px + env(safe-area-inset-bottom));border-radius:20px;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.mdlbg{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.mdl{border-radius:28px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glassb)}
+.mdlbtns button{border-radius:18px}
+.updbar{border-radius:22px}
+button,select,input,textarea{border-radius:14px}
+.chips button,#catChips button,#dateChips button,#addTabs button{border-radius:999px}
+.backbtn{border-radius:50%;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.bnav,.mdl,body.inner header.top{background:var(--card)}body.inner header.top{background:var(--sky)}}
+@media (prefers-reduced-transparency:reduce){.bnav,.mdl{background:var(--card)!important;backdrop-filter:none!important}body.inner header.top{background:var(--sky)!important;backdrop-filter:none!important}}
+.noglass .bnav,.noglass .mdl,.noglass .toast,.noglass .bnav .fab,.noglass .backbtn{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.noglass .bnav,.noglass .mdl{background:var(--card)}.noglass body.inner header.top,.noglass.inner header.top{background:var(--sky);-webkit-backdrop-filter:none;backdrop-filter:none}
 </style>
 
 <main>
@@ -1263,6 +1289,7 @@ function route(){const{v,p}=hashParts();document.body.classList.toggle('inner',v
 $('#addTabs').addEventListener('click',e=>{const b=e.target.closest('[data-ap]');if(b)location.hash='add/'+b.dataset.ap});
 (()=>{let on=false;try{on=localStorage.getItem('mhf-priv')==='1'}catch(_){}const b=$('#privBtn'),set=v=>{on=v;document.body.classList.toggle('priv',v);b.setAttribute('aria-pressed',v);try{localStorage.setItem('mhf-priv',v?'1':'0')}catch(_){}};set(on);b.addEventListener('click',()=>set(!on))})();
 $('#homeAddAcc').addEventListener('click',()=>{location.hash='setup/accounts';setTimeout(()=>{const d=$('#addAccBox');d.open=true;d.scrollIntoView?.({behavior:'smooth',block:'center'});$('#aName').focus()},120)});
+try{if((navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2))document.body.classList.add('noglass')}catch(_){}
 applyLang();$('#langSw').addEventListener('click',()=>setLang(LANG==='en'?'ar':'en',true));
 // ---------- back button and "leave without saving?" ----------
 // The header's back button goes up one level: a settings page back to Settings, anything else to Home.
