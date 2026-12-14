@@ -42,6 +42,7 @@ b.ui{background:var(--mint);border-radius:7px;padding:0 6px;font-weight:600;whit
 .cant li{margin-bottom:6px}
 footer{border-top:1px solid var(--line);padding:18px 0;color:var(--mut);font-size:14px;text-align:center}
 .small{font-size:14px;color:var(--mut)}
+.how{border-color:var(--g);background:var(--mint)}.flow{display:grid;gap:10px;margin:6px 0 4px}.flow div{display:grid;grid-template-columns:44px 1fr;column-gap:10px;align-items:start;background:var(--bg);border-radius:14px;padding:12px}.flow i{font-style:normal;font-size:26px;grid-row:span 2;text-align:center}.flow b{display:block}.flow span{grid-column:2}.hint{margin:8px 0 0;padding-inline-start:20px;font-size:15px}.hint li{margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -54,7 +55,7 @@ footer{border-top:1px solid var(--line);padding:18px 0;color:var(--mut);font-siz
     <div class="hero">
       <span class="tag">iOS Lite</span>
       <h1><span class="ar">محفظتي على الآيفون</span><span class="en">Mahfazati on iPhone</span></h1>
-      <p><span class="ar">iOS Lite نسخة ويب من محفظتي تُضاف إلى الشاشة الرئيسية من Safari، مجانًا ودون App Store. تفتح كتطبيق، وتعمل دون إنترنت، وبياناتك تبقى على هاتفك.</span><span class="en">iOS Lite is a web version of Mahfazati you add to your home screen from Safari, free and without the App Store. It opens like an app, works offline, and keeps your data on your phone.</span></p>
+      <p><span class="ar">مجاني، ولا يحتاج App Store. تضيفه إلى شاشة هاتفك من متصفح Safari، فيظهر بأيقونة ويفتح كأي تطبيق. وبياناتك تبقى في هاتفك.</span><span class="en">Free, no App Store needed. You add it to your phone’s screen from Safari, and it gets an icon and opens like any app. Your data stays on your phone.</span></p>
     </div>
   </div>
 </header>
@@ -62,58 +63,71 @@ footer{border-top:1px solid var(--line);padding:18px 0;color:var(--mut);font-siz
 <main>
   <div class="wrap">
 
+    <section class="card how">
+      <h2><span class="ar">كيف تصل رسائل البنك إلى محفظتي؟</span><span class="en">How do bank texts get into Mahfazati?</span></h2>
+      <p class="sub"><span class="ar">الآيفون لا يسمح لأي تطبيق بقراءة رسائلك. لذلك نستعين بتطبيق «الاختصارات» الموجود في كل آيفون:</span><span class="en">iPhone doesn’t let any app read your texts. So we use the Shortcuts app that comes with every iPhone:</span></p>
+      <div class="flow">
+        <div><i>💬</i><b><span class="ar">تصل رسالة من البنك</span><span class="en">A bank text arrives</span></b><span class="ar">«الاختصارات» يحفظها وحده فورًا، دون أن تفعل شيئًا.</span><span class="en">Shortcuts saves it by itself, right away. You do nothing.</span></div>
+        <div><i>👆</i><b><span class="ar">تفتح محفظتي وتضغط زرًا واحدًا</span><span class="en">You open Mahfazati and tap one button</span></b><span class="ar">تظهر كل الرسائل التي وصلت، مرة واحدة.</span><span class="en">All the texts that arrived appear at once.</span></div>
+        <div><i>✅</i><b><span class="ar">تضغط «حفظ الكل»</span><span class="en">You tap “Save all”</span></b><span class="ar">وتُسجَّل مصروفاتك.</span><span class="en">And your spending is recorded.</span></div>
+      </div>
+      <div class="note"><span class="ar">تُعِدّ هذا مرة واحدة فقط (الخطوة 2 أدناه). بعدها يعمل كل يوم وحده. ويشمل الرسائل التي تصل بعد الإعداد فقط.</span><span class="en">You set this up only once (step 2 below). After that it works every day on its own. It only covers texts that arrive after setup.</span></div>
+    </section>
+
     <section class="card">
-      <h2><span class="num">1</span><span class="ar">ثبّته على الشاشة الرئيسية</span><span class="en">Add it to your home screen</span></h2>
-      <p class="sub"><span class="ar">دقيقة واحدة. يجب أن تستخدم Safari، فالمتصفحات الأخرى لا تضيفه كتطبيق.</span><span class="en">One minute. Use Safari; other browsers won’t add it as an app.</span></p>
+      <h2><span class="num">1</span><span class="ar">أضف محفظتي إلى شاشة هاتفك</span><span class="en">Add Mahfazati to your phone’s screen</span></h2>
+      <p class="sub"><span class="ar">دقيقة واحدة. استخدم Safari (البوصلة الزرقاء)، وليس Chrome.</span><span class="en">One minute. Use Safari (the blue compass), not Chrome.</span></p>
       <ol>
         <li><span class="ar">افتح هذا الرابط في <b class="ui">Safari</b>:</span><span class="en">Open this link in <b class="ui">Safari</b>:</span>
           <div class="code"><code id="appUrl">mahfazati-7la.pages.dev/app/</code><button class="btn sec" type="button" data-copy="https://mahfazati-7la.pages.dev/app/"><span class="ar">نسخ الرابط</span><span class="en">Copy link</span></button></div></li>
-        <li><span class="ar">اضغط زر المشاركة <b class="ui">⬆︎</b> أسفل الشاشة.</span><span class="en">Tap the Share button <b class="ui">⬆︎</b> at the bottom.</span></li>
-        <li><span class="ar">مرّر للأسفل واختر <b class="ui">إضافة إلى الشاشة الرئيسية</b>، ثم <b class="ui">إضافة</b>.</span><span class="en">Scroll down, choose <b class="ui">Add to Home Screen</b>, then <b class="ui">Add</b>.</span></li>
-        <li><span class="ar">افتح محفظتي من أيقونته الجديدة، لا من Safari.</span><span class="en">Open Mahfazati from its new icon, not from Safari.</span></li>
+        <li><span class="ar">اضغط زر المشاركة <b class="ui">⬆︎</b> (مربع يخرج منه سهم) أسفل الشاشة.</span><span class="en">Tap the Share button <b class="ui">⬆︎</b> (a square with an arrow) at the bottom.</span></li>
+        <li><span class="ar">انزل قليلًا واضغط <b class="ui">إضافة إلى الشاشة الرئيسية</b>، ثم <b class="ui">إضافة</b>.</span><span class="en">Scroll down a little, tap <b class="ui">Add to Home Screen</b>, then <b class="ui">Add</b>.</span></li>
+        <li><span class="ar">ستجد أيقونة محفظتي على شاشتك. افتحه منها دائمًا.</span><span class="en">You’ll find the Mahfazati icon on your screen. Always open it from there.</span></li>
       </ol>
-      <div class="note"><span class="ar">مهم: بيانات التطبيق مرتبطة بالأيقونة. إن حذفتها تُحذف بياناتك، فاحفظ نسخة احتياطية من «الإعدادات» ← «النسخ الاحتياطي والاستيراد» كل فترة.</span><span class="en">Important: the app’s data belongs to its icon. Deleting the icon deletes your data, so save a backup from Settings → Backup &amp; import now and then.</span></div>
+      <div class="note"><span class="ar">تنبيه: إن حذفت الأيقونة تُحذف بياناتك معها. احفظ نسخة احتياطية كل فترة من «الإعدادات» ← «النسخ الاحتياطي والاستيراد».</span><span class="en">Note: deleting the icon deletes your data too. Save a backup now and then from Settings → Backup &amp; import.</span></div>
       <p style="margin:16px 0 0"><a class="btn" href="app/"><span class="ar">افتح iOS Lite</span><span class="en">Open iOS Lite</span></a></p>
     </section>
 
     <section class="card">
-      <h2><span class="num">2</span><span class="ar">اربطه برسائل البنك عبر «الاختصارات»</span><span class="en">Connect bank texts with Shortcuts</span></h2>
-      <p class="sub"><span class="ar">آبل لا تسمح لأي تطبيق بقراءة الرسائل. لكن تطبيق «الاختصارات» المثبّت على كل آيفون يستطيع نسخ رسالة البنك فور وصولها، ثم تضيفها في محفظتي بضغطة. تُعدّ هذا مرة واحدة.</span><span class="en">Apple doesn’t let any app read your texts. But the Shortcuts app, already on every iPhone, can copy a bank text the moment it arrives, and you add it to Mahfazati with one tap. You set this up once.</span></p>
+      <h2><span class="num">2</span><span class="ar">اجعل الآيفون يحفظ رسائل البنك</span><span class="en">Have your iPhone save bank texts</span></h2>
+      <p class="sub"><span class="ar">مرة واحدة فقط، حوالي 3 دقائق. اتبع الخطوات بالترتيب.</span><span class="en">Only once, about 3 minutes. Follow the steps in order.</span></p>
       <ol>
-        <li><span class="ar">افتح تطبيق <b class="ui">الاختصارات</b>، ثم تبويب <b class="ui">الأتمتة</b> أسفل الشاشة.</span><span class="en">Open the <b class="ui">Shortcuts</b> app, then the <b class="ui">Automation</b> tab at the bottom.</span></li>
-        <li><span class="ar">اضغط <b class="ui">+</b> (أو <b class="ui">أتمتة جديدة</b>)، واختر <b class="ui">رسالة</b>.</span><span class="en">Tap <b class="ui">+</b> (or <b class="ui">New Automation</b>) and choose <b class="ui">Message</b>.</span></li>
-        <li><span class="ar">اضغط <b class="ui">الرسالة تحتوي على</b>، واكتب كلمة تتكرر في رسائل بنكك، مثل <b class="ui">SAR</b> أو <b class="ui">ريال</b> أو <b class="ui">مبلغ</b>.</span><span class="en">Tap <b class="ui">Message Contains</b> and type a word your bank always uses, such as <b class="ui">SAR</b>, <b class="ui">ريال</b> or <b class="ui">Amount</b>.</span></li>
+        <li><span class="ar">افتح تطبيق <b class="ui">الاختصارات</b> (أيقونة ملونة بمربعين). إن لم تجده، نزّله مجانًا من App Store.</span><span class="en">Open the <b class="ui">Shortcuts</b> app (a colorful icon with two squares). If you can’t find it, get it free from the App Store.</span></li>
+        <li><span class="ar">اضغط <b class="ui">الأتمتة</b> في أسفل الشاشة، ثم <b class="ui">+</b> أو <b class="ui">أتمتة جديدة</b>.</span><span class="en">Tap <b class="ui">Automation</b> at the bottom, then <b class="ui">+</b> or <b class="ui">New Automation</b>.</span></li>
+        <li><span class="ar">اختر <b class="ui">رسالة</b> من القائمة.</span><span class="en">Choose <b class="ui">Message</b> from the list.</span></li>
+        <li><span class="ar">اضغط <b class="ui">الرسالة تحتوي على</b>، واكتب كلمة موجودة دائمًا في رسائل بنكك، مثل <b class="ui">SAR</b> أو <b class="ui">ريال</b>. ثم اضغط <b class="ui">تم</b>.</span><span class="en">Tap <b class="ui">Message Contains</b> and type a word your bank texts always have, like <b class="ui">SAR</b> or <b class="ui">ريال</b>. Then tap <b class="ui">Done</b>.</span></li>
         <li><span class="ar">اختر <b class="ui">تشغيل فورًا</b>، ثم <b class="ui">التالي</b>، ثم <b class="ui">أتمتة فارغة جديدة</b>.</span><span class="en">Choose <b class="ui">Run Immediately</b>, then <b class="ui">Next</b>, then <b class="ui">New Blank Automation</b>.</span></li>
-        <li><span class="ar">أضف الإجراء <b class="ui">الحصول على الحافظة</b>.</span><span class="en">Add the action <b class="ui">Get Clipboard</b>.</span></li>
-        <li><span class="ar">أضف الإجراء <b class="ui">نص</b>، واكتب فيه ثلاثة أسطر بهذا الترتيب:</span><span class="en">Add the action <b class="ui">Text</b> and fill it with three lines, in this order:</span>
-          <div class="textbox"><span class="var"><span class="ar">الحافظة</span><span class="en">Clipboard</span></span><br><b dir="ltr">##MHF##</b><br><span class="var"><span class="ar">إدخال الاختصار</span><span class="en">Shortcut Input</span></span></div>
-          <div class="code"><span class="small"><span class="ar">السطر الأوسط بالضبط:</span><span class="en">The middle line, exactly:</span></span><code>##MHF##</code><button class="btn sec" type="button" data-copy="##MHF##"><span class="ar">نسخ</span><span class="en">Copy</span></button></div>
-          <span class="small"><span class="ar">السطر الأول والأخير متغيّران: اضغط مكان السطر واختر المتغير من الشريط فوق لوحة المفاتيح. إن ظهر لك «إدخال الاختصار» كرسالة كاملة، اضغطه واختر <b class="ui">المحتوى</b>.</span><span class="en">The first and last lines are variables: tap the line and pick the variable from the bar above the keyboard. If “Shortcut Input” shows as a whole message, tap it and choose <b class="ui">Content</b>.</span></span></li>
-        <li><span class="ar">أضف الإجراء <b class="ui">نسخ إلى الحافظة</b>، وتأكد أنه ينسخ <b class="ui">النص</b>.</span><span class="en">Add the action <b class="ui">Copy to Clipboard</b> and make sure it copies <b class="ui">Text</b>.</span></li>
-        <li><span class="ar">اختياري: أضف <b class="ui">إظهار إشعار</b> واكتب «رسالة بنك جديدة · افتح محفظتي». ثم اضغط <b class="ui">تم</b>.</span><span class="en">Optional: add <b class="ui">Show Notification</b> with “New bank text · open Mahfazati”. Then tap <b class="ui">Done</b>.</span></li>
+        <li><span class="ar">الآن ستضيف ثلاثة أوامر. اضغط <b class="ui">إضافة إجراء</b>، واكتب في البحث <b class="ui">الحافظة</b>، واختر <b class="ui">الحصول على الحافظة</b>.</span><span class="en">Now you’ll add three commands. Tap <b class="ui">Add Action</b>, search for <b class="ui">Clipboard</b>, and choose <b class="ui">Get Clipboard</b>.</span></li>
+        <li><span class="ar">ابحث عن <b class="ui">نص</b> واختره. سيظهر مربع كتابة. اكتب فيه ثلاثة أسطر هكذا:</span><span class="en">Search for <b class="ui">Text</b> and choose it. A text box appears. Fill in three lines like this:</span>
+          <div class="textbox"><span class="var"><span class="ar">الحافظة</span><span class="en">Clipboard</span></span> <span class="small"><span class="ar">← السطر الأول</span><span class="en">← first line</span></span><br><b dir="ltr">##MHF##</b> <span class="small"><span class="ar">← السطر الثاني</span><span class="en">← second line</span></span><br><span class="var"><span class="ar">إدخال الاختصار</span><span class="en">Shortcut Input</span></span> <span class="small"><span class="ar">← السطر الثالث</span><span class="en">← third line</span></span></div>
+          <ul class="hint">
+            <li><span class="ar"><b>السطر الأول والثالث</b> لا تكتبهما بيدك: اضغط مكان السطر، فيظهر شريط فوق لوحة المفاتيح، اختر منه <b class="ui">الحافظة</b> للأول و<b class="ui">إدخال الاختصار</b> للثالث.</span><span class="en"><b>Lines one and three</b> aren’t typed: tap the line, a bar appears above the keyboard, pick <b class="ui">Clipboard</b> for the first and <b class="ui">Shortcut Input</b> for the third.</span></li>
+            <li><span class="ar"><b>السطر الثاني</b> اكتبه كما هو، أو انسخه من هنا:</span><span class="en"><b>Line two</b> is typed exactly, or copy it here:</span> <span class="code" style="display:inline-flex"><code>##MHF##</code><button class="btn sec" type="button" data-copy="##MHF##"><span class="ar">نسخ</span><span class="en">Copy</span></button></span></li>
+          </ul></li>
+        <li><span class="ar">ابحث عن <b class="ui">نسخ إلى الحافظة</b> واختره. ثم اضغط <b class="ui">تم</b> في الأعلى. انتهيت!</span><span class="en">Search for <b class="ui">Copy to Clipboard</b> and choose it. Then tap <b class="ui">Done</b> at the top. That’s it!</span></li>
       </ol>
-      <div class="note"><span class="ar">لبنك آخر أو كلمة أخرى، كرّر الخطوات بأتمتة جديدة بالإجراءات نفسها.</span><span class="en">For another bank or keyword, repeat with a new automation and the same actions.</span></div>
+      <div class="note"><span class="ar">بنك ثانٍ يكتب رسائله بكلمات مختلفة؟ كرّر نفس الخطوات بكلمة من رسائله.</span><span class="en">A second bank uses different words? Repeat the same steps with a word from its texts.</span></div>
     </section>
 
     <section class="card">
-      <h2><span class="num">3</span><span class="ar">أضف الرسائل في محفظتي</span><span class="en">Add the texts in Mahfazati</span></h2>
+      <h2><span class="num">3</span><span class="ar">كل يوم: أضف الرسائل بضغطة</span><span class="en">Every day: add your texts with one tap</span></h2>
       <ol>
-        <li><span class="ar">افتح محفظتي، ثم <b class="ui">رسائل البنك</b> من الشريط السفلي.</span><span class="en">Open Mahfazati, then <b class="ui">Bank SMS</b> in the bottom bar.</span></li>
-        <li><span class="ar">اضغط <b class="ui">📋 لصق الرسائل من الحافظة</b>، ثم <b class="ui">لصق</b> حين يسألك الآيفون.</span><span class="en">Tap <b class="ui">📋 Paste texts from clipboard</b>, then <b class="ui">Paste</b> when the iPhone asks.</span></li>
-        <li><span class="ar">تظهر كل الرسائل التي وصلت منذ آخر مرة. اضغط <b class="ui">حفظ</b> لكل واحدة، أو <b class="ui">حفظ الكل</b>.</span><span class="en">Every text since last time shows up. Tap <b class="ui">Save</b> on each, or <b class="ui">Save all</b>.</span></li>
+        <li><span class="ar">افتح محفظتي، واضغط <b class="ui">رسائل البنك</b> في الشريط السفلي.</span><span class="en">Open Mahfazati and tap <b class="ui">Bank SMS</b> in the bottom bar.</span></li>
+        <li><span class="ar">اضغط <b class="ui">📋 لصق الرسائل من الحافظة</b>. إن سألك الآيفون، اضغط <b class="ui">لصق</b>.</span><span class="en">Tap <b class="ui">📋 Paste texts from clipboard</b>. If the iPhone asks, tap <b class="ui">Paste</b>.</span></li>
+        <li><span class="ar">ستظهر رسائلك. اضغط <b class="ui">حفظ الكل</b>.</span><span class="en">Your texts appear. Tap <b class="ui">Save all</b>.</span></li>
       </ol>
-      <div class="note"><span class="ar">تتجمع الرسائل في الحافظة إلى أن تلصقها. إن نسخت شيئًا آخر قبل ذلك تضيع، فالصقها في محفظتي أولًا بأول. ولا تُرسل رسائلك لأي جهة: تنتقل من «الرسائل» إلى محفظتي داخل هاتفك فقط.</span><span class="en">Texts pile up in the clipboard until you paste them. If you copy something else first they’re lost, so paste them into Mahfazati regularly. Your texts never leave your phone: they go from Messages to Mahfazati on the device.</span></div>
+      <div class="note"><span class="ar">نصيحة: افعل هذا مرة في اليوم على الأقل. إن نسخت شيئًا آخر (صورة أو رابط) قبل ذلك، تضيع الرسائل المحفوظة. رسائلك لا تخرج من هاتفك أبدًا.</span><span class="en">Tip: do this at least once a day. If you copy something else (a photo or a link) before that, the saved texts are lost. Your texts never leave your phone.</span></div>
     </section>
 
     <section class="card">
-      <h2><span class="ar">ما الذي لا يتوفر في iOS Lite؟</span><span class="en">What iOS Lite can’t do</span></h2>
+      <h2><span class="ar">ما الذي لا يتوفر على الآيفون؟</span><span class="en">What’s not available on iPhone?</span></h2>
       <ul class="cant">
-        <li><span class="ar">قراءة الرسائل وحدها دون لصق: آبل لا تسمح بها.</span><span class="en">Reading texts on its own without pasting: Apple doesn’t allow it.</span></li>
-        <li><span class="ar">أداة على الشاشة الرئيسية، وقفل البصمة أو الوجه.</span><span class="en">A home-screen widget, and Face ID or fingerprint lock.</span></li>
-        <li><span class="ar">النسخة الاحتياطية الأسبوعية التلقائية: احفظها يدويًا من «الإعدادات».</span><span class="en">The automatic weekly backup: save one yourself from Settings.</span></li>
-        <li><span class="ar">المزامنة مع هاتف آخر أو كمبيوتر: انقل بياناتك بملف النسخة الاحتياطية.</span><span class="en">Syncing with another phone or computer: move your data with a backup file.</span></li>
+        <li><span class="ar">تسجيل الرسائل دون أي ضغطة منك: الآيفون لا يسمح بذلك.</span><span class="en">Recording texts with no tap at all: iPhone doesn’t allow it.</span></li>
+        <li><span class="ar">أداة على الشاشة الرئيسية، والقفل بالبصمة أو الوجه.</span><span class="en">A home-screen widget, and Face ID lock.</span></li>
+        <li><span class="ar">النسخة الاحتياطية التلقائية: احفظها بنفسك من «الإعدادات».</span><span class="en">Automatic backups: save one yourself from Settings.</span></li>
+        <li><span class="ar">نقل بياناتك تلقائيًا لهاتف أو كمبيوتر آخر: انقلها بملف النسخة الاحتياطية.</span><span class="en">Moving your data to another phone or computer by itself: use a backup file.</span></li>
       </ul>
-      <p class="small"><span class="ar">كل ما عدا ذلك يعمل: الحسابات والعملات والذهب، والأسهم، والأقساط، والزكاة، والأهداف، والاستيراد من Money Manager، ويتحدث التطبيق وحده.</span><span class="en">Everything else works: accounts, currencies and gold, stocks, installments, zakat, goals, Money Manager import, and the app updates itself.</span></p>
+      <p class="small"><span class="ar">وكل ما عدا ذلك يعمل: الحسابات، والذهب، والأسهم، والأقساط، والزكاة، والأهداف. ويتحدث التطبيق وحده.</span><span class="en">Everything else works: accounts, gold, stocks, installments, zakat and goals. And the app updates itself.</span></p>
     </section>
 
   </div>
