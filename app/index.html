@@ -1477,7 +1477,7 @@ function wrapDb(raw){if(!raw)return raw;
 // time each transaction and each setting last changed, and merges with that file: per transaction (by id) in
 // tx/ months, per top-level key elsewhere, newest wins, deletions carried as dated tombstones. Receipt photos stay
 // on the device. Nothing is sent anywhere else.
-const GS_FILE='mahfazati-sync.json',GS_META='mhf-sync-meta',GS_ST='mhf-sync',GS_WEB_ID='928633380929-8mggovklckos1j7tuf4bgp2fjir2umsi.apps.googleusercontent.com';
+const GS_FILE='mahfazati-sync.json',GS_META='mhf-sync-meta',GS_ST='mhf-sync',GS_WEB_ID='928633380929-3no5cm3t0k24v10hqb3pbd8f4qk6nuse.apps.googleusercontent.com';
 const GS_SCOPE='https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/userinfo.email openid email';
 let gsApplying=false,gsTimer=null,gsBusy=false,gsTok=null,gsTokExp=0,gsWaiter=null;
 const gsJ=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d}catch(_){return d}};
