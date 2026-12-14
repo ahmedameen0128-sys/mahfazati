@@ -272,6 +272,14 @@ button,select,input,textarea{border-radius:14px}
 .legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;margin-top:12px;font-size:13.5px}.legend>span{display:flex;align-items:center;gap:8px;min-width:0;padding:6px 10px;border-radius:12px;background:rgba(255,255,255,.08)}.legend>span>b{flex:none;margin:0;vertical-align:0}.legend .ln{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.legend .pc{flex:none;font-weight:700;font-variant-numeric:tabular-nums}@media(min-width:700px){.legend{grid-template-columns:repeat(3,minmax(0,1fr))}}
 body.inner .top h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .carrybox h4{margin:14px 0 6px;font-size:15px}.carry{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.carry input{width:auto;min-height:0;flex:none}.carry span{flex:1;min-width:0}.carry small{display:block;color:var(--mute)}.carrybox>button{margin-top:10px}.mdlbtns .ok{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+/* Currency switch: a frosted glass capsule with a white glass pill that slides to the chosen currency. */
+#baseSeg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:5px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 24px rgba(0,0,0,.18);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+#baseSeg::before{content:'';position:absolute;top:5px;bottom:5px;width:calc((100% - 10px)/3);inset-inline-start:calc(5px + var(--i,0) * (100% - 10px) / 3);border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,255,255,.82));box-shadow:0 4px 14px rgba(0,0,0,.22),inset 0 1px 0 #fff;transition:inset-inline-start .38s cubic-bezier(.3,1.35,.5,1)}
+#baseSeg button{position:relative;z-index:1;min-height:42px;border-radius:999px;background:transparent!important;color:rgba(255,255,255,.88);font-weight:600;border:0;transition:color .25s}
+#baseSeg button[aria-pressed=true]{color:#0c4a2d;font-weight:700}
+.noglass #baseSeg{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(0,0,0,.18)}
+@media (prefers-reduced-motion:reduce){#baseSeg::before{transition:none}}
+.legend .ln{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3}
 </style>
 
 <main>
@@ -676,7 +684,7 @@ function renderTop(){
   const pos=parts.filter(([,v])=>v>0);
   $('#strip').innerHTML=pos.map(([a,v],i)=>`<i style="width:${(v/tot*100).toFixed(2)}%;background:${COLORS[i%8]}" title="${esc(accName(a))}"></i>`).join('');
   $('#legend').innerHTML=pos.map(([a,v],i)=>`<span><b style="background:${COLORS[i%8]}"></b><span class="ln">${esc(accName(a))}</span><em class="pc" style="font-style:normal">${Math.round(v/tot*100)}%</em></span>`).join('');
-  $$('#baseSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===base));
+  $$('#baseSeg button').forEach((b,i)=>{b.setAttribute('aria-pressed',b.dataset.c===base);if(b.dataset.c===base)$('#baseSeg').style.setProperty('--i',i)});
 }
 function renderAccounts(){
   const base=cfg.base;
