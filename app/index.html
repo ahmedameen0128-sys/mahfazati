@@ -1318,7 +1318,7 @@ function renderInbox(){
 }
 const vals=r=>r?.payload?.values||r?.payload?.content?.values||r?.payload?.structuredContent?.values||[];
 (async()=>{
-  db=STANDALONE?localDB():await claude.use('db');
+  db=wrapDb(STANDALONE?localDB():await claude.use('db'));
   if(STANDALONE)setupStandalone();
   if(!db){$('#status').textContent=T('التخزين غير متاح في هذا العرض. افتح التطبيق وأنت مسجّل الدخول.');return}
   const timer=setTimeout(()=>{if(!cfgLoaded)$('#status').textContent=T('يتأخر الاتصال بالتخزين…')},10000);
@@ -1356,8 +1356,22 @@ async function offerImport(){
 })();
 
 // ---------- standalone mode (no Claude): local storage + public prices ----------
+// The claude.ai store delivers frozen snapshots: editing their data in place (advancing an installment,
+// marking it paid, changing a setting) fails silently. Every read goes through here and hands the app its
+// own copy, so the rest of the code can keep editing what it read.
+function wrapDb(raw){if(!raw)return raw;
+  const thaw=s=>({id:s.id,exists:s.exists,metadata:s.metadata,data:()=>{const d=s.data();return d===undefined?undefined:structuredClone(d)}});
+  const thawQ=s=>({docs:s.docs.map(thaw),size:s.size,empty:s.empty,metadata:s.metadata,docChanges:()=>s.docChanges()});
+  const wd=r=>({id:r.id,path:r.path,get:async()=>thaw(await r.get()),set:d=>r.set(d),update:d=>r.update(d),delete:()=>r.delete(),
+    acquire:o=>r.acquire(o),onSnapshot:(n,e)=>r.onSnapshot(x=>n(thaw(x)),e),collection:p=>wc(r.collection(p))});
+  const wq=q=>({where:(...a)=>wq(q.where(...a)),orderBy:(...a)=>wq(q.orderBy(...a)),limit:n=>wq(q.limit(n)),
+    get:async()=>thawQ(await q.get()),onSnapshot:(n,e)=>q.onSnapshot(x=>n(thawQ(x)),e)});
+  const wc=c=>({...wq(c),path:c.path,doc:id=>wd(id===undefined?c.doc():c.doc(id)),add:d=>c.add(d).then(wd)});
+  return{doc:p=>wd(raw.doc(p)),collection:p=>wc(raw.collection(p))}}
 function localDB(){const K='mhf:',subs={d:{},c:{}};
-  const read=p=>{try{const v=localStorage.getItem(K+p);return v?JSON.parse(v):undefined}catch(_){return undefined}};
+  // Frozen like the claude.ai store's snapshots, so code that edits stored data in place fails here too.
+  const ice=o=>{if(o&&typeof o==='object'){Object.freeze(o);for(const k in o)ice(o[k])}return o};
+  const read=p=>{try{const v=localStorage.getItem(K+p);return v?ice(JSON.parse(v)):undefined}catch(_){return undefined}};
   const keys=()=>{const o=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(K))o.push(k.slice(K.length))}}catch(_){}return o};
   const sd=p=>{const d=read(p);return{id:p.split('/').pop(),exists:d!==undefined,data:()=>d,metadata:{fromCache:false,hasPendingWrites:false}}};
   const sc=c=>{const n=c.split('/').length+1,docs=keys().filter(k=>k.startsWith(c+'/')&&k.split('/').length===n).sort().map(sd);return{docs,size:docs.length,empty:!docs.length,metadata:{fromCache:false},docChanges:()=>[]}};
