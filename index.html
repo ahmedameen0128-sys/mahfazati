@@ -30,6 +30,7 @@ a{color:inherit}img,video{max-width:100%;display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .winsec{padding:56px 0}.winsec h2{display:flex;align-items:center;gap:10px}.winsec h2 svg{color:#0078d4}.winsteps{margin:18px 0;padding-inline-start:22px;line-height:1.9}.winsteps li{margin-bottom:6px}.winsec .note{margin-bottom:18px}
 .dlbtns{display:flex;flex-direction:column;gap:12px;align-items:stretch}.dlbtns .btn{justify-content:center}
+.shabtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -337,7 +338,7 @@ footer a{color:#fff}
   <div class="wrap">
     <div><h2><svg class="coin " viewBox="0 0 64 68" aria-hidden="true"><use href="#gcoin"/></svg><span class="ar">جاهز تبدأ؟ نزّل محفظتي الآن</span><span class="en">Ready? Get Mahfazati now</span></h2>
     <p><span class="ar">أندرويد 7 فأحدث · حوالي 2.3 ميجابايت</span><span class="en">Android 7 or later · about 2.3 MB</span></p>
-    <p class="sha" id="apkInfo"><span class="ar">الإصدار 1.0.44 · بصمة الملف (SHA-256) للتحقق:</span><span class="en">Version 1.0.44 · file fingerprint (SHA-256):</span> <code dir="ltr">c283be552b8f8e7961d0733e11b8d4e2e182ce1a477348c8fc2391b920c80366</code></p></div>
+    <p class="sha" id="apkInfo"><span class="ar">الإصدار 1.0.44 · </span><span class="en">Version 1.0.44 · </span><button type="button" class="shabtn" data-sha="c283be552b8f8e7961d0733e11b8d4e2e182ce1a477348c8fc2391b920c80366" title="SHA-256"><span class="ar">بصمة الملف (SHA-256)</span><span class="en">File fingerprint (SHA-256)</span></button></p></div>
     <div class="dlbtns"><a class="btn pri" href="Mahfazati-Lite.apk" download><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ar">تنزيل التطبيق لأندرويد</span><span class="en">Download for Android</span></a>
     <a class="btn ghost" href="app/" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zM11.5 4.3L21 3v8.5h-9.5zM3 12.5h7.5v7l-7.5-1zM11.5 12.5H21V21l-9.5-1.3z" fill="currentColor"/></svg><span class="ar">نسخة Windows</span><span class="en">Windows version</span></a>
     <a class="btn ghost" href="ios.html"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="ar">iOS Lite</span><span class="en">iOS Lite</span></a></div>
@@ -464,6 +465,9 @@ let saved=null;try{saved=localStorage.getItem('mhf-site-lang2')}catch(_){}
 setLang(saved==='en'?'en':'ar');
 $('#langBtn').addEventListener('click',()=>setLang(document.documentElement.lang==='ar'?'en':'ar',true));
 }
+document.addEventListener('click',async e=>{const b=e.target.closest('.shabtn');if(!b)return;const ar=document.documentElement.lang==='ar',o=b.innerHTML;
+  try{await navigator.clipboard.writeText(b.dataset.sha);b.textContent=ar?'نُسخت البصمة ✓':'Fingerprint copied ✓'}catch(_){b.textContent=b.dataset.sha}
+  setTimeout(()=>{b.innerHTML=o},2500)});
 </script>
 </body>
 </html>
