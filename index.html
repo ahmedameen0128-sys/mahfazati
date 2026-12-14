@@ -131,7 +131,7 @@ html[dir=ltr] .p2{transform:rotate(-4deg)}
           <a class="btn ghost" href="ios.html"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="ar">iOS Lite</span><span class="en">iOS Lite</span></a></div>
         <a class="howlink" href="#tutorials"><span class="ar">شاهد كيف يعمل ←</span><span class="en">See how it works →</span></a>
       </div>
-      <p class="meta"><span class="ar">أندرويد 7 فأحدث · حوالي 2.3 ميجابايت · بياناتك تبقى على هاتفك</span><span class="en">Android 7 or later · about 2.3 MB · your data stays on your phone</span></p>
+      <p class="meta"><span class="ar">أندرويد 7 فأحدث · حوالي 3.6 ميجابايت · بياناتك تبقى على هاتفك</span><span class="en">Android 7 or later · about 3.6 MB · your data stays on your phone</span></p>
     </div>
     <div class="phones" aria-hidden="true">
       <svg class="coin k1" viewBox="0 0 64 68" aria-hidden="true"><use href="#gcoin"/></svg><svg class="coin k2" viewBox="0 0 64 68" aria-hidden="true"><use href="#gcoin"/></svg><svg class="coin k3" viewBox="0 0 64 68" aria-hidden="true"><use href="#gcoin"/></svg>
@@ -334,11 +334,39 @@ footer{background:#08130d;color:#d7efe0;padding:28px 0;font-size:15px}
 footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center}
 footer a{color:#fff}
 .sha{font-size:12px;opacity:.85;margin-top:6px;overflow-wrap:anywhere}.sha code{font-size:11px;background:rgba(0,0,0,.25);color:inherit;padding:1px 4px;border-radius:4px}
+
+/* ---------- Glass design (matches the app) ----------
+   Floating frosted capsule nav, pill buttons, frosted rounder cards over soft colour glows.
+   Solid fallback where the browser can't blur or the system asks for less transparency. */
+:root{--glass:color-mix(in srgb,var(--card) 70%,transparent);--glassb:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.10));--blur:blur(20px) saturate(170%)}
+body{background:radial-gradient(1000px 600px at 90% 10%,color-mix(in srgb,var(--g) 14%,transparent),transparent 70%),radial-gradient(800px 600px at 0% 60%,color-mix(in srgb,var(--teal) 10%,transparent),transparent 70%),var(--bg);background-attachment:fixed}
+.top{top:10px;margin:10px max(10px,calc((100vw - 1180px)/2)) 0;border-radius:999px;background:color-mix(in srgb,var(--gd) 78%,transparent);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 34px rgba(5,40,22,.28),inset 0 1px 0 rgba(255,255,255,.18)}
+.top .wrap{padding-inline:18px}
+.nav a{border-radius:999px;padding:8px 14px;transition:background .2s}
+.nav a[aria-current]{background:rgba(255,255,255,.92);color:#0c4a2d;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.lang{border-radius:999px;background:rgba(255,255,255,.10);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+@media(max-width:760px){.top{border-radius:28px;margin-inline:8px}}
+.btn{border-radius:999px}
+.btn.pri{background:linear-gradient(180deg,#ff9440,#ff7a1a);box-shadow:0 10px 24px rgba(255,122,26,.35),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn.ghost{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.32);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.md{border-radius:999px}
+.hero{border-radius:0 0 44px 44px;margin-top:-74px;padding-top:74px}
+.head{border-radius:0 0 40px 40px;margin-top:-74px;padding-top:74px}
+.why li,.faq details,.stats div,.mini div,.vid,.guide .shot img,.feat .shot{border-radius:28px}
+.why li,.faq details{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border-color:color-mix(in srgb,var(--line) 70%,transparent);box-shadow:inset 0 1px 0 var(--glassb),0 10px 30px light-dark(rgba(10,60,30,.07),rgba(0,0,0,.3))}
+.faq summary{padding:18px 22px}
+.chip{border-radius:22px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid rgba(255,255,255,.7)}
+.phone{border-radius:44px}
+.steps3 i{box-shadow:0 6px 16px rgba(255,122,26,.35)}
+.dlbtns .btn,.plat .btn{min-height:52px}
+input,textarea,select{border-radius:16px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.top{background:var(--gd)}.why li,.faq details{background:var(--card)}.chip{background:#fff}}
+@media (prefers-reduced-transparency:reduce){.top{background:var(--gd)!important}.why li,.faq details{background:var(--card)!important}.chip{background:#fff!important}*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 </style>
 <section class="dlband" aria-label="Download">
   <div class="wrap">
     <div><h2><svg class="coin " viewBox="0 0 64 68" aria-hidden="true"><use href="#gcoin"/></svg><span class="ar">جاهز تبدأ؟ نزّل محفظتي الآن</span><span class="en">Ready? Get Mahfazati now</span></h2>
-    <p><span class="ar">أندرويد 7 فأحدث · حوالي 2.3 ميجابايت</span><span class="en">Android 7 or later · about 2.3 MB</span></p>
+    <p><span class="ar">أندرويد 7 فأحدث · حوالي 3.6 ميجابايت</span><span class="en">Android 7 or later · about 3.6 MB</span></p>
     <p class="sha" id="apkInfo"><span class="ar">الإصدار 1.0.53 · </span><span class="en">Version 1.0.53 · </span><button type="button" class="shabtn" data-sha="b5db6fc6f456467541894746a28be3970340273b49a3fdfd69936dea0379bced" title="SHA-256"><span class="ar">بصمة الملف (SHA-256)</span><span class="en">File fingerprint (SHA-256)</span></button></p></div>
     <div class="dlbtns"><a class="btn ghost" href="Mahfazati-Lite.apk" download><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.64.64 0 0 0-.83.22l-1.88 3.24a11.4 11.4 0 0 0-8.94 0L5.65 5.67a.64.64 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span class="ar">نسخة Android</span><span class="en">Android version</span></a>
     <a class="btn ghost" href="app/" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zM11.5 4.3L21 3v8.5h-9.5zM3 12.5h7.5v7l-7.5-1zM11.5 12.5H21V21l-9.5-1.3z" fill="currentColor"/></svg><span class="ar">نسخة Windows</span><span class="en">Windows version</span></a>
