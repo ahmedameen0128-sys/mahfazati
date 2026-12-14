@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محفظتي iOS Lite · طريقة التثبيت</title>
+<meta name="description" content="ثبّت محفظتي iOS Lite على الآيفون من Safari مجانًا، واربطه بتطبيق «الاختصارات» لإضافة رسائل البنك بضغطة.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--g:#1e9e5a;--gd:#0f5a37;--or:#ff7a1a;--bg:light-dark(#ffffff,#08130d);--bg2:light-dark(#f3f8f5,#0f1f16);--ink:light-dark(#0e1a13,#eef5f0);--mut:light-dark(#4b5d52,#a9bbb0);--line:light-dark(#dbe7df,#21382a);--mint:light-dark(#e3f6ea,#143426);--sand:light-dark(#fff4dc,#2e2713)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+html[lang=ar] .en,html[lang=en] .ar{display:none!important}
+a{color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header{background:var(--gd);color:#fff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:9px}
+.lang{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:12px;padding:6px 14px;font:inherit;cursor:pointer}
+.hero{padding:22px 0 34px}
+.hero h1{font-size:clamp(30px,6vw,46px);line-height:1.15;margin:0 0 8px}
+.hero p{margin:0;opacity:.92;max-width:640px}
+.tag{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:2px 12px;font-size:14px;margin-bottom:10px}
+main{padding:26px 0 50px}
+.card{border:1px solid var(--line);border-radius:20px;padding:20px;margin:0 0 18px;background:var(--bg)}
+.card h2{font-size:23px;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.num{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--g);color:#fff;font-size:16px;flex:none}
+.sub{color:var(--mut);margin:0 0 12px}
+ol{margin:0;padding-inline-start:24px}ol li{margin:0 0 10px}
+b.ui{background:var(--mint);border-radius:7px;padding:0 6px;font-weight:600;white-space:nowrap}
+.note{background:var(--sand);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:14px;font:inherit;font-weight:600;text-decoration:none;border:0;cursor:pointer;background:var(--or);color:#1b0d00}
+.btn.sec{background:var(--bg2);color:var(--ink);border:1px solid var(--line);min-height:40px;padding:6px 14px}
+.code{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0}
+.code code{font:600 17px ui-monospace,Menlo,Consolas,monospace;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:6px 12px;direction:ltr}
+.textbox{background:var(--bg2);border:1px dashed var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;line-height:2}
+.var{background:#2f7cf6;color:#fff;border-radius:6px;padding:1px 8px;font-size:14px;white-space:nowrap}
+.cant li{margin-bottom:6px}
+footer{border-top:1px solid var(--line);padding:18px 0;color:var(--mut);font-size:14px;text-align:center}
+.small{font-size:14px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="./"><img src="apple-touch-icon.png" alt=""><span class="ar">محفظتي</span><span class="en">Mahfazati</span></a>
+      <button class="lang" id="langBtn" type="button">English</button>
+    </div>
+    <div class="hero">
+      <span class="tag">iOS Lite</span>
+      <h1><span class="ar">محفظتي على الآيفون</span><span class="en">Mahfazati on iPhone</span></h1>
+      <p><span class="ar">iOS Lite نسخة ويب من محفظتي تُضاف إلى الشاشة الرئيسية من Safari، مجانًا ودون App Store. تفتح كتطبيق، وتعمل دون إنترنت، وبياناتك تبقى على هاتفك.</span><span class="en">iOS Lite is a web version of Mahfazati you add to your home screen from Safari, free and without the App Store. It opens like an app, works offline, and keeps your data on your phone.</span></p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section class="card">
+      <h2><span class="num">1</span><span class="ar">ثبّته على الشاشة الرئيسية</span><span class="en">Add it to your home screen</span></h2>
+      <p class="sub"><span class="ar">دقيقة واحدة. يجب أن تستخدم Safari، فالمتصفحات الأخرى لا تضيفه كتطبيق.</span><span class="en">One minute. Use Safari; other browsers won’t add it as an app.</span></p>
+      <ol>
+        <li><span class="ar">افتح هذا الرابط في <b class="ui">Safari</b>:</span><span class="en">Open this link in <b class="ui">Safari</b>:</span>
+          <div class="code"><code id="appUrl">mahfazati-7la.pages.dev/app/</code><button class="btn sec" type="button" data-copy="https://mahfazati-7la.pages.dev/app/"><span class="ar">نسخ الرابط</span><span class="en">Copy link</span></button></div></li>
+        <li><span class="ar">اضغط زر المشاركة <b class="ui">⬆︎</b> أسفل الشاشة.</span><span class="en">Tap the Share button <b class="ui">⬆︎</b> at the bottom.</span></li>
+        <li><span class="ar">مرّر للأسفل واختر <b class="ui">إضافة إلى الشاشة الرئيسية</b>، ثم <b class="ui">إضافة</b>.</span><span class="en">Scroll down, choose <b class="ui">Add to Home Screen</b>, then <b class="ui">Add</b>.</span></li>
+        <li><span class="ar">افتح محفظتي من أيقونته الجديدة، لا من Safari.</span><span class="en">Open Mahfazati from its new icon, not from Safari.</span></li>
+      </ol>
+      <div class="note"><span class="ar">مهم: بيانات التطبيق مرتبطة بالأيقونة. إن حذفتها تُحذف بياناتك، فاحفظ نسخة احتياطية من «الإعدادات» ← «النسخ الاحتياطي والاستيراد» كل فترة.</span><span class="en">Important: the app’s data belongs to its icon. Deleting the icon deletes your data, so save a backup from Settings → Backup &amp; import now and then.</span></div>
+      <p style="margin:16px 0 0"><a class="btn" href="app/"><span class="ar">افتح iOS Lite</span><span class="en">Open iOS Lite</span></a></p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">2</span><span class="ar">اربطه برسائل البنك عبر «الاختصارات»</span><span class="en">Connect bank texts with Shortcuts</span></h2>
+      <p class="sub"><span class="ar">آبل لا تسمح لأي تطبيق بقراءة الرسائل. لكن تطبيق «الاختصارات» المثبّت على كل آيفون يستطيع نسخ رسالة البنك فور وصولها، ثم تضيفها في محفظتي بضغطة. تُعدّ هذا مرة واحدة.</span><span class="en">Apple doesn’t let any app read your texts. But the Shortcuts app, already on every iPhone, can copy a bank text the moment it arrives, and you add it to Mahfazati with one tap. You set this up once.</span></p>
+      <ol>
+        <li><span class="ar">افتح تطبيق <b class="ui">الاختصارات</b>، ثم تبويب <b class="ui">الأتمتة</b> أسفل الشاشة.</span><span class="en">Open the <b class="ui">Shortcuts</b> app, then the <b class="ui">Automation</b> tab at the bottom.</span></li>
+        <li><span class="ar">اضغط <b class="ui">+</b> (أو <b class="ui">أتمتة جديدة</b>)، واختر <b class="ui">رسالة</b>.</span><span class="en">Tap <b class="ui">+</b> (or <b class="ui">New Automation</b>) and choose <b class="ui">Message</b>.</span></li>
+        <li><span class="ar">اضغط <b class="ui">الرسالة تحتوي على</b>، واكتب كلمة تتكرر في رسائل بنكك، مثل <b class="ui">SAR</b> أو <b class="ui">ريال</b> أو <b class="ui">مبلغ</b>.</span><span class="en">Tap <b class="ui">Message Contains</b> and type a word your bank always uses, such as <b class="ui">SAR</b>, <b class="ui">ريال</b> or <b class="ui">Amount</b>.</span></li>
+        <li><span class="ar">اختر <b class="ui">تشغيل فورًا</b>، ثم <b class="ui">التالي</b>، ثم <b class="ui">أتمتة فارغة جديدة</b>.</span><span class="en">Choose <b class="ui">Run Immediately</b>, then <b class="ui">Next</b>, then <b class="ui">New Blank Automation</b>.</span></li>
+        <li><span class="ar">أضف الإجراء <b class="ui">الحصول على الحافظة</b>.</span><span class="en">Add the action <b class="ui">Get Clipboard</b>.</span></li>
+        <li><span class="ar">أضف الإجراء <b class="ui">نص</b>، واكتب فيه ثلاثة أسطر بهذا الترتيب:</span><span class="en">Add the action <b class="ui">Text</b> and fill it with three lines, in this order:</span>
+          <div class="textbox"><span class="var"><span class="ar">الحافظة</span><span class="en">Clipboard</span></span><br><b dir="ltr">##MHF##</b><br><span class="var"><span class="ar">إدخال الاختصار</span><span class="en">Shortcut Input</span></span></div>
+          <div class="code"><span class="small"><span class="ar">السطر الأوسط بالضبط:</span><span class="en">The middle line, exactly:</span></span><code>##MHF##</code><button class="btn sec" type="button" data-copy="##MHF##"><span class="ar">نسخ</span><span class="en">Copy</span></button></div>
+          <span class="small"><span class="ar">السطر الأول والأخير متغيّران: اضغط مكان السطر واختر المتغير من الشريط فوق لوحة المفاتيح. إن ظهر لك «إدخال الاختصار» كرسالة كاملة، اضغطه واختر <b class="ui">المحتوى</b>.</span><span class="en">The first and last lines are variables: tap the line and pick the variable from the bar above the keyboard. If “Shortcut Input” shows as a whole message, tap it and choose <b class="ui">Content</b>.</span></span></li>
+        <li><span class="ar">أضف الإجراء <b class="ui">نسخ إلى الحافظة</b>، وتأكد أنه ينسخ <b class="ui">النص</b>.</span><span class="en">Add the action <b class="ui">Copy to Clipboard</b> and make sure it copies <b class="ui">Text</b>.</span></li>
+        <li><span class="ar">اختياري: أضف <b class="ui">إظهار إشعار</b> واكتب «رسالة بنك جديدة · افتح محفظتي». ثم اضغط <b class="ui">تم</b>.</span><span class="en">Optional: add <b class="ui">Show Notification</b> with “New bank text · open Mahfazati”. Then tap <b class="ui">Done</b>.</span></li>
+      </ol>
+      <div class="note"><span class="ar">لبنك آخر أو كلمة أخرى، كرّر الخطوات بأتمتة جديدة بالإجراءات نفسها.</span><span class="en">For another bank or keyword, repeat with a new automation and the same actions.</span></div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">3</span><span class="ar">أضف الرسائل في محفظتي</span><span class="en">Add the texts in Mahfazati</span></h2>
+      <ol>
+        <li><span class="ar">افتح محفظتي، ثم <b class="ui">رسائل البنك</b> من الشريط السفلي.</span><span class="en">Open Mahfazati, then <b class="ui">Bank SMS</b> in the bottom bar.</span></li>
+        <li><span class="ar">اضغط <b class="ui">📋 لصق الرسائل من الحافظة</b>، ثم <b class="ui">لصق</b> حين يسألك الآيفون.</span><span class="en">Tap <b class="ui">📋 Paste texts from clipboard</b>, then <b class="ui">Paste</b> when the iPhone asks.</span></li>
+        <li><span class="ar">تظهر كل الرسائل التي وصلت منذ آخر مرة. اضغط <b class="ui">حفظ</b> لكل واحدة، أو <b class="ui">حفظ الكل</b>.</span><span class="en">Every text since last time shows up. Tap <b class="ui">Save</b> on each, or <b class="ui">Save all</b>.</span></li>
+      </ol>
+      <div class="note"><span class="ar">تتجمع الرسائل في الحافظة إلى أن تلصقها. إن نسخت شيئًا آخر قبل ذلك تضيع، فالصقها في محفظتي أولًا بأول. ولا تُرسل رسائلك لأي جهة: تنتقل من «الرسائل» إلى محفظتي داخل هاتفك فقط.</span><span class="en">Texts pile up in the clipboard until you paste them. If you copy something else first they’re lost, so paste them into Mahfazati regularly. Your texts never leave your phone: they go from Messages to Mahfazati on the device.</span></div>
+    </section>
+
+    <section class="card">
+      <h2><span class="ar">ما الذي لا يتوفر في iOS Lite؟</span><span class="en">What iOS Lite can’t do</span></h2>
+      <ul class="cant">
+        <li><span class="ar">قراءة الرسائل وحدها دون لصق: آبل لا تسمح بها.</span><span class="en">Reading texts on its own without pasting: Apple doesn’t allow it.</span></li>
+        <li><span class="ar">أداة على الشاشة الرئيسية، وقفل البصمة أو الوجه.</span><span class="en">A home-screen widget, and Face ID or fingerprint lock.</span></li>
+        <li><span class="ar">النسخة الاحتياطية الأسبوعية التلقائية: احفظها يدويًا من «الإعدادات».</span><span class="en">The automatic weekly backup: save one yourself from Settings.</span></li>
+        <li><span class="ar">المزامنة مع هاتف آخر أو كمبيوتر: انقل بياناتك بملف النسخة الاحتياطية.</span><span class="en">Syncing with another phone or computer: move your data with a backup file.</span></li>
+      </ul>
+      <p class="small"><span class="ar">كل ما عدا ذلك يعمل: الحسابات والعملات والذهب، والأسهم، والأقساط، والزكاة، والأهداف، والاستيراد من Money Manager، ويتحدث التطبيق وحده.</span><span class="en">Everything else works: accounts, currencies and gold, stocks, installments, zakat, goals, Money Manager import, and the app updates itself.</span></p>
+    </section>
+
+  </div>
+</main>
+<footer><div class="wrap"><a href="./"><span class="ar">العودة إلى موقع محفظتي</span><span class="en">Back to the Mahfazati site</span></a> · © 2026</div></footer>
+<script>
+const $=s=>document.querySelector(s);
+function setLang(l,save){const r=document.documentElement;r.lang=l;r.dir=l==='ar'?'rtl':'ltr';
+  document.title=l==='ar'?'محفظتي iOS Lite · طريقة التثبيت':'Mahfazati iOS Lite · How to install';$('#langBtn').textContent=l==='ar'?'English':'العربية';
+  if(save)try{localStorage.setItem('mhf-site-lang2',l)}catch(_){}}
+let saved=null;try{saved=localStorage.getItem('mhf-site-lang2')}catch(_){}
+setLang(saved||((navigator.language||'').startsWith('ar')?'ar':'en'),false);
+$('#langBtn').addEventListener('click',()=>setLang(document.documentElement.lang==='ar'?'en':'ar',true));
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const ar=document.documentElement.lang==='ar';
+  try{await navigator.clipboard.writeText(b.dataset.copy);const o=b.innerHTML;b.textContent=ar?'نُسخ ✓':'Copied ✓';setTimeout(()=>b.innerHTML=o,1500)}catch(_){}});
+</script>
+</body>
+</html>
