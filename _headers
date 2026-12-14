@@ -18,3 +18,8 @@
 
 /app/
   Cache-Control: no-cache
+
+/version.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: no-cache
+  Content-Type: application/json
