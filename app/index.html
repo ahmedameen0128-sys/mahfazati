@@ -1432,7 +1432,7 @@ function route(){const{v,p}=hashParts();document.body.classList.toggle('inner',v
 $('#smsTabs').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b)location.hash='sms/'+b.dataset.st});
 $('#addTabs').addEventListener('click',e=>{const b=e.target.closest('[data-ap]');if(b)location.hash='add/'+b.dataset.ap});
 (()=>{let on=false;try{on=localStorage.getItem('mhf-priv')==='1'}catch(_){}
-const ZONES='#nw,#nwSub,#legend,#budCard,#catCard,#histCard,#recurCard,#cmpCard,#zakatCard,#goalCard,#mktHold,#debtCard,#accList,#recent,#txSum,#txList,#inbox,#accEdit,#recEdit,#budEdit,#zakatSet,#mkList,#impCarry,#carryRes,#iOwn',FULL='.tx .nt',DOT='•••';
+const ZONES='#nw,#nwMini,#themePrev,#nwSub,#legend,#budCard,#catCard,#histCard,#recurCard,#cmpCard,#zakatCard,#goalCard,#mktHold,#debtCard,#accList,#recent,#txSum,#txList,#inbox,#accEdit,#recEdit,#budEdit,#zakatSet,#mkList,#impCarry,#carryRes,#iOwn',FULL='.tx .nt',DOT='•••';
 const ORIG=new Map(),TIT=new Map(),RX=/(\d{4}-\d{1,2}(?:-\d{1,2})?|\d{1,2}-\d{1,2}-\d{4}|\d{1,2}:\d{2})|([+\-−]?[\d٠-٩][\d٠-٩.,٫٬]*%?)/g;
 const zoneOf=el=>el&&el.closest&&!el.closest('.pub,button,input,select,textarea,option,script,style,#rates,#mktIdx')&&el.closest(ZONES);
 const maskTxt=(t,full)=>full?(t.trim()?DOT:t):t.replace(RX,(m,d,_,o)=>d||/^[.]?[A-Za-z]/.test(t.slice(o+m.length-(m.endsWith('.')?1:0)))?m:DOT);
