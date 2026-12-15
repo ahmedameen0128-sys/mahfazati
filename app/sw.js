@@ -1,7 +1,7 @@
 // محفظتي · offline support for the Windows/web edition.
 // The app shell is cached so the app opens without internet; it refreshes in the background when online.
 // Prices and the stock proxy always go to the network and are never cached here.
-const V='mhf-8a48de6982';
+const V='mhf-ab349404fd';
 const SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','favicon.png',
   'vendor/fonts.css','vendor/xlsx.full.min.js','vendor/jszip.min.js','vendor/sql-asm.js','vendor/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2','vendor/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2','vendor/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2','vendor/fonts/ibm-plex-sans-arabic-latin-400-normal.woff2','vendor/fonts/ibm-plex-sans-arabic-latin-600-normal.woff2','vendor/fonts/ibm-plex-sans-arabic-latin-700-normal.woff2','vendor/fonts/ibm-plex-sans-arabic-latin-ext-400-normal.woff2','vendor/fonts/ibm-plex-sans-arabic-latin-ext-600-normal.woff2','vendor/fonts/ibm-plex-sans-arabic-latin-ext-700-normal.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
