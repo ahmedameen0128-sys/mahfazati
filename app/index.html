@@ -38,9 +38,7 @@ input,select,textarea{font-size:16px;min-height:44px;width:100%;border:1px solid
 .sw[aria-checked=true]{background:var(--sky)}.sw[aria-checked=true] i{transform:translateX(24px)}
 .privbtn{text-decoration:none}#gearBtn[aria-current=page]{background:var(--card);color:var(--ink)}
 .privbtn .slash{display:none}.privbtn[aria-pressed=true] .slash{display:inline}.privbtn[aria-pressed=true]{background:var(--card);color:var(--ink)}
-body.priv :is(#nw,#nwSub,#legend .pc,#accList .num,#accList small,#catBars .num,#catBars .pct,#mktHold .num,#goalHome .num,#debtHome .num,.dsum strong,.fc,#zakatHome .big,#zakatHome .num,.mbars em,#cmpIns b,#catBars .limtx,#recurHome .num,#histSum,#histChart span,.hsplit strong,#recEdit .num,.tx .amt,.tx .nt,#budTotal,#budAlert,#budNote,#txSum,#inbox strong,.budrow small,#accEdit summary small){color:transparent!important;background:var(--line);border-radius:8px;user-select:none}
-body.priv :is(#nw,#nwSub,#legend .pc,#accList .num,#accList small,#catBars .num,#catBars .pct,#catBars .limtx,.tx .amt,.tx .nt,#budTotal,#budAlert,#budNote,#txSum,#inbox strong,.budrow small,#accEdit summary small) *{color:transparent!important;visibility:hidden}
-body.priv #strip i,body.priv .meter>i,body.priv .cb .t i{background:var(--line)!important}body.priv #legend b{visibility:hidden}
+body.priv .pvm{letter-spacing:1px;unicode-bidi:isolate}body.priv :is(#strip i,.meter>i,.t>i){background:var(--line)!important}body.priv #strip i{width:auto!important;flex:1 1 0!important}body.priv #legend b{background:var(--line)!important}body.priv .donut{background:var(--line)!important}body.priv :is(.hist,.mbars) i{height:40%!important;background:var(--line)!important;opacity:.7}body.priv :is(.hist,.mbars) i.ghost{display:none}body.priv :is(#accEdit,#recEdit,#budEdit,#zakatSet,#mkList) input:not(:focus):not([type=checkbox]):not([type=radio]):not([type=color]){-webkit-text-security:disc;text-security:disc}
 .cr{text-align:center;color:var(--mute);font-size:13px;padding:28px 0 8px;border-top:1px solid var(--line);margin-top:28px}
 html,body{overscroll-behavior-y:contain}
 body:not(.ready) :is(main,#nwSub,#strip,#legend){visibility:hidden}
@@ -1385,7 +1383,7 @@ function renderMarket(){const m=mc(),inv=invAccs(),card=$('#mktCard');card.hidde
   let html='';for(const a of inv){const hv=holdVal(a);html+=`<div class="rh">${esc(accName(a))} · <span class="num">${fmt(hv+bal(a),0)} ${esc(curName(a.cur))}</span></div>`;
     html+=(a.hold||[]).map(h=>{const q=Q[h.sym],x=hPrice(h),v=h.qty*(x.c&&CUR[x.c]!==undefined?conv(x.p,x.c,a.cur):x.p),pl=h.cost>0&&x.p>0?(x.p-h.cost)/h.cost*100:null;
       return `<div class="hl"><div><b>${esc(h.name||q?.n||h.sym)}</b> <small><bdi>${esc(h.sym||'')}</bdi>${h.type==='bond'?' · '+T('سند'):h.type==='fund'?' · '+T('صندوق'):''}</small><br><small><bdi>${fmt(h.qty,h.qty%1?3:0)} × ${x.p?fmt(x.p):'—'} ${esc(x.c||'')}</bdi> ${chg(pct(q))}</small></div><div class="r"><strong class="num">${fmt(v,0)}</strong> <small>${esc(curName(a.cur))}</small>${pl!=null?`<br><small class="${pl>=0?'up':'dn'}"><bdi>${pl>=0?'+':'−'}${Math.abs(pl).toFixed(1)}%</bdi> ${T('منذ الشراء')}</small>`:''}<br><button data-hdel="${esc(a.id)}|${esc(h.id)}">${T('حذف')}</button></div></div>`}).join('')||`<p class="note">${T('لا توجد أسهم في هذه المحفظة بعد. أضفها من «إضافة عملية».')}</p>`}
-  if(m.watch.length)html+=`<div class="rh">${T('قائمة المتابعة')}</div>`+m.watch.map(w=>{const q=Q[w.sym];return `<div class="hl"><div><b>${esc(w.name||q?.n||w.sym)}</b> <small><bdi>${esc(w.sym)}</bdi></small></div><div class="r"><strong class="num">${q?fmt(q.p):'—'}</strong> <small>${esc(q?.c||'')}</small><br>${chg(pct(q))} <button data-wdel="${esc(w.sym)}">${T('حذف')}</button></div></div>`}).join('');
+  if(m.watch.length)html+=`<div class="rh">${T('قائمة المتابعة')}</div>`+m.watch.map(w=>{const q=Q[w.sym];return `<div class="hl pub"><div><b>${esc(w.name||q?.n||w.sym)}</b> <small><bdi>${esc(w.sym)}</bdi></small></div><div class="r"><strong class="num">${q?fmt(q.p):'—'}</strong> <small>${esc(q?.c||'')}</small><br>${chg(pct(q))} <button data-wdel="${esc(w.sym)}">${T('حذف')}</button></div></div>`}).join('');
   $('#mktHold').innerHTML=html;
   $('#mktNote').textContent=canHttp()?(qAt?`${T('آخر تحديث ')}${new Date(qAt).toLocaleTimeString(LANG==='en'?'en':'ar',{hour:'2-digit',minute:'2-digit'})} · ${T('المصدر: Yahoo Finance، وقد تتأخر الأسعار بضع دقائق.')}`:''):T('الأسعار اللحظية للأسهم تعمل داخل تطبيق أندرويد. هنا تُستخدم آخر أسعار محفوظة أو السعر اليدوي.');
   refreshQuotes(false)}
@@ -1433,7 +1431,20 @@ function route(){const{v,p}=hashParts();document.body.classList.toggle('inner',v
   renderAll()}
 $('#smsTabs').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b)location.hash='sms/'+b.dataset.st});
 $('#addTabs').addEventListener('click',e=>{const b=e.target.closest('[data-ap]');if(b)location.hash='add/'+b.dataset.ap});
-(()=>{let on=false;try{on=localStorage.getItem('mhf-priv')==='1'}catch(_){}const b=$('#privBtn'),set=v=>{on=v;document.body.classList.toggle('priv',v);b.setAttribute('aria-pressed',v);try{localStorage.setItem('mhf-priv',v?'1':'0')}catch(_){}};set(on);b.addEventListener('click',()=>set(!on))})();
+(()=>{let on=false;try{on=localStorage.getItem('mhf-priv')==='1'}catch(_){}
+const ZONES='#nw,#nwSub,#legend,#budCard,#catCard,#histCard,#recurCard,#cmpCard,#zakatCard,#goalCard,#mktHold,#debtCard,#accList,#recent,#txSum,#txList,#inbox,#accEdit,#recEdit,#budEdit,#zakatSet,#mkList,#impCarry,#carryRes,#iOwn',FULL='.tx .nt',DOT='•••';
+const ORIG=new Map(),TIT=new Map(),RX=/(\d{4}-\d{1,2}(?:-\d{1,2})?|\d{1,2}-\d{1,2}-\d{4}|\d{1,2}:\d{2})|([+\-−]?[\d٠-٩][\d٠-٩.,٫٬]*%?)/g;
+const zoneOf=el=>el&&el.closest&&!el.closest('.pub,button,input,select,textarea,option,script,style,#rates,#mktIdx')&&el.closest(ZONES);
+const maskTxt=(t,full)=>full?(t.trim()?DOT:t):t.replace(RX,(m,d,_,o)=>d||/^[.]?[A-Za-z]/.test(t.slice(o+m.length-(m.endsWith('.')?1:0)))?m:DOT);
+const doNode=n=>{const el=n.parentElement;if(!zoneOf(el))return;const cur=n.nodeValue,rec=ORIG.get(n);if(rec&&rec.m===cur)return;const m=maskTxt(cur,!!el.closest(FULL));if(m!==cur){ORIG.set(n,{o:cur,m});n.nodeValue=m}};
+const doTitle=el=>{if(!el.hasAttribute||!el.hasAttribute('title')||!zoneOf(el))return;const cur=el.getAttribute('title'),rec=TIT.get(el);if(rec&&rec.m===cur)return;const m=maskTxt(cur,false);if(m!==cur){TIT.set(el,{o:cur,m});el.setAttribute('title',m)}};
+const scan=root=>{if(!root)return;if(root.nodeType===3)return doNode(root);if(root.nodeType!==1)return;doTitle(root);const w=document.createTreeWalker(root,5);let n;while(n=w.nextNode())n.nodeType===3?doNode(n):doTitle(n)};
+const restore=()=>{ORIG.forEach((r,n)=>{if(n.nodeValue===r.m)n.nodeValue=r.o});ORIG.clear();TIT.forEach((r,el)=>{if(el.getAttribute('title')===r.m)el.setAttribute('title',r.o)});TIT.clear()};
+const mo=new MutationObserver(ms=>{if(!on)return;for(const m of ms){if(m.type==='childList')m.addedNodes.forEach(scan);else if(m.type==='characterData')doNode(m.target);else doTitle(m.target)}
+ ORIG.forEach((r,n)=>{if(!n.isConnected)ORIG.delete(n)});TIT.forEach((r,el)=>{if(!el.isConnected)TIT.delete(el)})});
+const b=$('#privBtn'),set=v=>{on=v;document.body.classList.toggle('priv',v);b.setAttribute('aria-pressed',v);try{localStorage.setItem('mhf-priv',v?'1':'0')}catch(_){}
+ if(v){scan(document.body);mo.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['title']})}else{mo.disconnect();restore()}};
+window.mhfPriv=()=>on;set(on);b.addEventListener('click',()=>set(!on))})();
 $('#homeAddAcc').addEventListener('click',()=>{location.hash='setup/accounts';setTimeout(()=>{const d=$('#addAccBox');d.open=true;d.scrollIntoView?.({behavior:'smooth',block:'center'});$('#aName').focus()},120)});
 try{if((navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2))document.body.classList.add('noglass')}catch(_){}
 applyLang();$('#langSw').addEventListener('click',()=>setLang(LANG==='en'?'ar':'en',true));
