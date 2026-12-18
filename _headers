@@ -10,6 +10,18 @@
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
+/
+  Cache-Control: no-cache
+
+/index.html
+  Cache-Control: no-cache
+
+/ios.html
+  Cache-Control: no-cache
+
+/privacy.html
+  Cache-Control: no-cache
+
 /app/sw.js
   Cache-Control: no-cache
 
