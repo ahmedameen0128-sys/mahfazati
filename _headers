@@ -19,6 +19,10 @@
 /app/
   Cache-Control: no-cache
 
+/app/ver.txt
+  Cache-Control: no-store
+  Content-Type: text/plain
+
 /version.json
   Access-Control-Allow-Origin: *
   Cache-Control: no-cache

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محفظتي · سياسة الخصوصية</title>
+<meta name="description" content="سياسة الخصوصية لتطبيق محفظتي: ما البيانات التي يستخدمها التطبيق، وأين تُحفظ، وكيف تعمل المزامنة مع Google Drive.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--g:#1e9e5a;--gd:#0f5a37;--or:#ff7a1a;--bg:light-dark(#ffffff,#08130d);--bg2:light-dark(#f3f8f5,#0f1f16);--ink:light-dark(#0e1a13,#eef5f0);--mut:light-dark(#4b5d52,#a9bbb0);--line:light-dark(#dbe7df,#21382a);--mint:light-dark(#e3f6ea,#143426);--sand:light-dark(#fff4dc,#2e2713)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+html[lang=ar] .en,html[lang=en] .ar{display:none!important}
+a{color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header{background:var(--gd);color:#fff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:9px}
+.lang{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:12px;padding:6px 14px;font:inherit;cursor:pointer}
+.hero{padding:22px 0 34px}
+.hero h1{font-size:clamp(30px,6vw,46px);line-height:1.15;margin:0 0 8px}
+.hero p{margin:0;opacity:.92;max-width:640px}
+.tag{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:2px 12px;font-size:14px;margin-bottom:10px}
+main{padding:26px 0 50px}
+.card{border:1px solid var(--line);border-radius:20px;padding:20px;margin:0 0 18px;background:var(--bg)}
+.card h2{font-size:23px;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.num{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--g);color:#fff;font-size:16px;flex:none}
+.sub{color:var(--mut);margin:0 0 12px}
+ol{margin:0;padding-inline-start:24px}ol li{margin:0 0 10px}
+b.ui{background:var(--mint);border-radius:7px;padding:0 6px;font-weight:600;white-space:nowrap}
+.note{background:var(--sand);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:14px;font:inherit;font-weight:600;text-decoration:none;border:0;cursor:pointer;background:var(--or);color:#1b0d00}
+.btn.sec{background:var(--bg2);color:var(--ink);border:1px solid var(--line);min-height:40px;padding:6px 14px}
+.code{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0}
+.code code{font:600 17px ui-monospace,Menlo,Consolas,monospace;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:6px 12px;direction:ltr}
+.textbox{background:var(--bg2);border:1px dashed var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;line-height:2}
+.var{background:#2f7cf6;color:#fff;border-radius:6px;padding:1px 8px;font-size:14px;white-space:nowrap}
+.cant li{margin-bottom:6px}
+footer{border-top:1px solid var(--line);padding:18px 0;color:var(--mut);font-size:14px;text-align:center}
+.small{font-size:14px;color:var(--mut)}
+.how{border-color:var(--g);background:var(--mint)}.flow{display:grid;gap:10px;margin:6px 0 4px}.flow div{display:grid;grid-template-columns:44px 1fr;column-gap:10px;align-items:start;background:var(--bg);border-radius:14px;padding:12px}.flow i{font-style:normal;font-size:26px;grid-row:span 2;text-align:center}.flow b{display:block}.flow span{grid-column:2}.hint{margin:8px 0 0;padding-inline-start:20px;font-size:15px}.hint li{margin-bottom:8px}
+
+/* Modern site design, matching the main page */
+:root{--g:#12a150;--g2:#0e7c3e;--mut:light-dark(#5b6b62,#9aaba1);--line:light-dark(#e6ebe8,#223028);--bg2:light-dark(#f6f8f7,#101712);--bg:light-dark(#ffffff,#0a0f0c);--ink:light-dark(#0c1611,#eef4f0);--shadow:0 1px 2px light-dark(rgba(12,22,17,.05),rgba(0,0,0,.3)),0 8px 24px light-dark(rgba(12,22,17,.06),rgba(0,0,0,.35))}
+body{-webkit-font-smoothing:antialiased}
+header{color:var(--ink);background:radial-gradient(700px 320px at 90% -10%,light-dark(#d9f3e4,#0f2b1c),transparent 70%),var(--bg);border-bottom:1px solid var(--line)}
+.top{border-bottom:1px solid var(--line);padding:12px 0}
+.lang{color:var(--ink);border:1px solid var(--line);background:var(--bg);border-radius:10px;font-weight:600}
+.hero{padding:34px 0 40px}.hero p{color:var(--mut);opacity:1}
+.tag{background:var(--bg2);border:1px solid var(--line);color:var(--ink);font-weight:600}
+.card{border-radius:22px;background:var(--bg);box-shadow:var(--shadow);padding:clamp(20px,3vw,28px)}
+.num{border-radius:10px;background:var(--ink);color:var(--bg)}
+b.ui{background:var(--bg2);border:1px solid var(--line)}
+.how{border-color:color-mix(in srgb,var(--g) 35%,var(--line));background:light-dark(#f2faf5,#10211a)}
+.flow div{border:1px solid var(--line)}
+.note,.textbox,.flow div,.code code{border-radius:14px}
+.btn{border-radius:14px;background:var(--g);color:#fff}.btn:hover{background:var(--g2)}
+.btn.sec{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:12px}.btn.sec:hover{background:var(--line)}
+.betapill{display:inline-flex;align-items:center;margin:0 0 12px 8px;padding:5px 13px;border-radius:999px;font-size:13px;font-weight:600;background:light-dark(#fff4e0,#2a200d);color:light-dark(#8a5300,#ffc266);border:1px solid light-dark(#f6d9a6,#5a4214)}
+
+.pp h2{font-size:21px}.pp p,.pp li{color:var(--ink)}.pp ul{margin:0;padding-inline-start:22px}.pp li{margin:0 0 8px}
+.toc2{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.toc2 a{font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--bg)}
+.upd{font-size:14px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="./"><img src="apple-touch-icon.png" alt=""><span class="ar">محفظتي</span><span class="en">Mahfazati</span></a>
+      <button class="lang" id="langBtn" type="button">English</button>
+    </div>
+    <div class="hero">
+      <h1><span class="ar">سياسة الخصوصية</span><span class="en">Privacy policy</span></h1>
+      <p><span class="ar">كيف يتعامل تطبيق محفظتي مع بياناتك، بكلام بسيط.</span><span class="en">How the Mahfazati app handles your data, in plain words.</span></p>
+      <p class="upd"><span class="ar">آخر تحديث: 18 ديسمبر 2026</span><span class="en">Last updated: 18 December 2026</span></p>
+      <nav class="toc2"><a href="#short"><span class="ar">باختصار</span><span class="en">In short</span></a><a href="#data"><span class="ar">البيانات التي يتعامل معها التطبيق</span><span class="en">Data the app handles</span></a><a href="#google"><span class="ar">مزامنة Google (اختيارية)</span><span class="en">Google sync (optional)</span></a><a href="#net"><span class="ar">ما يتصل به التطبيق عبر الإنترنت</span><span class="en">What the app connects to online</span></a><a href="#share"><span class="ar">المشاركة مع الآخرين</span><span class="en">Sharing</span></a><a href="#suggest"><span class="ar">صفحة المقترحات</span><span class="en">The suggestions page</span></a><a href="#delete"><span class="ar">التحكم في بياناتك وحذفها</span><span class="en">Control and deleting your data</span></a><a href="#security"><span class="ar">الحماية</span><span class="en">Security</span></a><a href="#kids"><span class="ar">الأطفال</span><span class="en">Children</span></a><a href="#changes"><span class="ar">التغييرات على هذه السياسة</span><span class="en">Changes to this policy</span></a><a href="#contact"><span class="ar">التواصل</span><span class="en">Contact</span></a></nav>
+    </div>
+  </div>
+</header>
+<main class="wrap pp">
+<section class="card" id="short"><h2><span class="ar">باختصار</span><span class="en">In short</span></h2><ul>
+<li><span class="ar">بياناتك المالية تُحفظ على جهازك أنت، وليس على خوادم لنا. ليس لدينا خوادم تخزّن بيانات المستخدمين.</span><span class="en">Your financial data is stored on your own device, not on our servers. We have no servers that store user data.</span></li>
+<li><span class="ar">إن فعّلت «مزامنة Google» تُحفظ نسخة من بياناتك في مساحة مخفية خاصة بالتطبيق داخل Google Drive الخاص بك، ولا يراها أحد غيرك.</span><span class="en">If you turn on Google sync, a copy of your data is kept in a hidden app-only space inside your own Google Drive, which no one else can see.</span></li>
+<li><span class="ar">لا نبيع بياناتك، ولا نشاركها مع أحد، ولا نستخدمها للإعلانات.</span><span class="en">We don’t sell your data, share it with anyone, or use it for ads.</span></li></ul></section>
+<section class="card" id="data"><h2><span class="ar">البيانات التي يتعامل معها التطبيق</span><span class="en">Data the app handles</span></h2><ul>
+<li><span class="ar"><b>ما تُدخله أنت:</b> الحسابات والأرصدة، والعمليات، والفئات، والأقساط والمتكررة، والديون، والأهداف، والزكاة، وصور الفواتير إن أضفتها. تُحفظ على جهازك.</span><span class="en"><b>What you enter:</b> accounts and balances, transactions, categories, installments and recurring items, debts, goals, zakat, and receipt photos if you add them. Kept on your device.</span></li>
+<li><span class="ar"><b>رسائل البنك (أندرويد):</b> إن سمحت بذلك، يقرأ التطبيق الرسائل المالية فقط لاستخراج المبلغ والتاجر، ويتجاهل غيرها مثل رموز التحقق. تبقى الرسائل على هاتفك ولا تُرسل إلى أي مكان.</span><span class="en"><b>Bank messages (Android):</b> if you allow it, the app reads only money messages to pull out the amount and merchant, and ignores others such as verification codes. Messages stay on your phone and are not sent anywhere.</span></li>
+<li><span class="ar"><b>الرسائل التي تلصقها أو تشاركها:</b> تُحلَّل داخل التطبيق على جهازك.</span><span class="en"><b>Messages you paste or share:</b> analysed inside the app on your device.</span></li>
+<li><span class="ar"><b>إعداداتك:</b> اللغة، والمظهر، واللون، وترتيب الشاشة الرئيسية. تُحفظ على جهازك.</span><span class="en"><b>Your settings:</b> language, appearance, colour and home-screen order. Kept on your device.</span></li></ul></section>
+<section class="card" id="google"><h2><span class="ar">مزامنة Google (اختيارية)</span><span class="en">Google sync (optional)</span></h2><p><span class="ar">المزامنة متوقفة إلى أن تفعّلها بنفسك من «الإعدادات ← مزامنة Google». عند تسجيل الدخول يطلب التطبيق هذه الصلاحيات فقط:</span><span class="en">Sync is off until you turn it on yourself in Settings → Google sync. When you sign in, the app asks only for these permissions:</span></p>
+<ul><li><span class="ar"><b>مساحة التطبيق في Google Drive</b> (<code>drive.appdata</code>): ملف واحد مخفي اسمه <code>mahfazati-sync.json</code> يحمل بياناتك. لا يستطيع التطبيق رؤية أي ملف آخر في Drive الخاص بك، ولا تظهر هذه المساحة لغيرك.</span><span class="en"><b>The app’s space in Google Drive</b> (<code>drive.appdata</code>): one hidden file, <code>mahfazati-sync.json</code>, that holds your data. The app can’t see any other file in your Drive, and this space isn’t visible to anyone else.</span></li>
+<li><span class="ar"><b>بريدك الإلكتروني</b> (<code>email</code> و<code>openid</code>): ليظهر لك في الإعدادات بأي حساب أنت متصل. لا يُحفظ في أي مكان خارج جهازك.</span><span class="en"><b>Your email address</b> (<code>email</code> and <code>openid</code>): to show you in Settings which account you’re signed in with. It isn’t stored anywhere outside your device.</span></li></ul>
+<p><span class="ar">تنتقل البيانات مباشرة بين جهازك وGoogle Drive بشكل مشفّر (HTTPS)، ولا تمر بأي خادم لنا.</span><span class="en">Data travels directly between your device and Google Drive, encrypted (HTTPS), and never passes through any server of ours.</span></p>
+<p><span class="ar">استخدام محفظتي للمعلومات التي يتلقاها من واجهات Google البرمجية ونقلها إلى أي تطبيق آخر يلتزم بـ<a href="https://developers.google.com/terms/api-services-user-data-policy">سياسة بيانات المستخدم لخدمات Google API</a>، بما فيها متطلبات الاستخدام المحدود (Limited Use).</span><span class="en">Mahfazati’s use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</span></p></section>
+<section class="card" id="net"><h2><span class="ar">ما يتصل به التطبيق عبر الإنترنت</span><span class="en">What the app connects to online</span></h2><ul>
+<li><span class="ar"><b>الأسعار:</b> أسعار العملات والذهب والمعادن من خدمات أسعار عامة، والأسهم عبر موقعنا. هذه الطلبات لا تحمل أي بيانات عنك أو عن أموالك، فقط اسم السعر المطلوب.</span><span class="en"><b>Prices:</b> currency, gold and metal prices from public price services, and stocks through our site. These requests carry no data about you or your money, only the name of the price needed.</span></li>
+<li><span class="ar"><b>فحص التحديثات:</b> يقرأ التطبيق رقم أحدث إصدار من موقعنا ليخبرك بوجود تحديث.</span><span class="en"><b>Update check:</b> the app reads the latest version number from our site to tell you when an update is out.</span></li>
+<li><span class="ar"><b>Google Drive:</b> فقط إن فعّلت المزامنة.</span><span class="en"><b>Google Drive:</b> only if you turn on sync.</span></li></ul>
+<p><span class="ar">لا يحتوي التطبيق على إعلانات، ولا أدوات تتبع، ولا أدوات تحليلات.</span><span class="en">The app has no ads, no trackers and no analytics.</span></p></section>
+<section class="card" id="share"><h2><span class="ar">المشاركة مع الآخرين</span><span class="en">Sharing</span></h2><p><span class="ar">لا نبيع بياناتك ولا نؤجرها ولا نشاركها مع أي طرف ثالث. البيانات التي في Google Drive الخاص بك تخضع أيضًا لسياسة خصوصية Google.</span><span class="en">We don’t sell, rent or share your data with any third party. Data in your own Google Drive is also covered by Google’s privacy policy.</span></p></section>
+<section class="card" id="suggest"><h2><span class="ar">صفحة المقترحات</span><span class="en">The suggestions page</span></h2><p><span class="ar">إن أرسلت مقترحًا من الموقع، يصلنا ما كتبته فقط (واسمك أو بريدك إن كتبتهما) لنقرأه ونرد عليه. لا نستخدمه لأي غرض آخر.</span><span class="en">If you send a suggestion from the site, we receive only what you wrote (and your name or email if you added them) so we can read and reply. We don’t use it for anything else.</span></p></section>
+<section class="card" id="delete"><h2><span class="ar">التحكم في بياناتك وحذفها</span><span class="en">Control and deleting your data</span></h2><ul>
+<li><span class="ar"><b>على جهازك:</b> احذف التطبيق (أو أزله من شاشة الآيفون الرئيسية) فتُحذف بياناته من الجهاز. خذ نسخة احتياطية قبل ذلك إن أردت الاحتفاظ بها.</span><span class="en"><b>On your device:</b> uninstall the app (or remove it from your iPhone home screen) and its data on that device is deleted. Take a backup first if you want to keep it.</span></li>
+<li><span class="ar"><b>في Google Drive:</b> اضغط «تسجيل الخروج» في إعدادات المزامنة لإيقافها. ولحذف الملف المخزّن نفسه: افتح drive.google.com ← الإعدادات ← إدارة التطبيقات ← محفظتي ← «حذف البيانات المخفية للتطبيق».</span><span class="en"><b>In Google Drive:</b> tap “Sign out” in the sync settings to stop it. To delete the stored file itself: open drive.google.com → Settings → Manage apps → Mahfazati → “Delete hidden app data”.</span></li>
+<li><span class="ar"><b>إلغاء الإذن:</b> يمكنك إلغاء وصول التطبيق إلى حسابك في أي وقت من myaccount.google.com ← الأمان ← اتصالاتك بتطبيقات وخدمات الجهات الخارجية.</span><span class="en"><b>Revoke access:</b> you can remove the app’s access to your account any time at myaccount.google.com → Security → Your connections to third-party apps &amp; services.</span></li></ul></section>
+<section class="card" id="security"><h2><span class="ar">الحماية</span><span class="en">Security</span></h2><p><span class="ar">يمكنك قفل التطبيق بالبصمة أو الوجه أو رمز قفل الهاتف، وإخفاء المبالغ بزر العين. كل الاتصالات مشفّرة. ومع ذلك، أمان بياناتك يعتمد أيضًا على حماية جهازك وحساب Google الخاص بك.</span><span class="en">You can lock the app with your fingerprint, face or phone lock, and hide amounts with the eye button. All connections are encrypted. Still, your data’s safety also depends on how your device and Google account are protected.</span></p></section>
+<section class="card" id="kids"><h2><span class="ar">الأطفال</span><span class="en">Children</span></h2><p><span class="ar">التطبيق غير موجّه للأطفال دون 13 عامًا، ولا نجمع عنهم بيانات عن قصد.</span><span class="en">The app is not aimed at children under 13, and we don’t knowingly collect data about them.</span></p></section>
+<section class="card" id="changes"><h2><span class="ar">التغييرات على هذه السياسة</span><span class="en">Changes to this policy</span></h2><p><span class="ar">إن غيّرنا هذه السياسة سننشر النسخة الجديدة هنا ونحدّث تاريخها أعلى الصفحة.</span><span class="en">If we change this policy we’ll post the new version here and update the date at the top.</span></p></section>
+<section class="card" id="contact"><h2><span class="ar">التواصل</span><span class="en">Contact</span></h2><p><span class="ar">لأي سؤال عن الخصوصية، أرسل لنا من <a href="./#suggest">صفحة المقترحات</a>.</span><span class="en">For any privacy question, write to us from the <a href="./#suggest">suggestions page</a>.</span></p></section>
+</main>
+<footer><div class="wrap"><a href="./"><span class="ar">العودة إلى موقع محفظتي</span><span class="en">Back to the Mahfazati site</span></a> · © 2026</div></footer>
+<script>
+const $=s=>document.querySelector(s);
+function setLang(l,save){const r=document.documentElement;r.lang=l;r.dir=l==='ar'?'rtl':'ltr';
+  document.title=l==='ar'?'محفظتي · سياسة الخصوصية':'Mahfazati · Privacy policy';$('#langBtn').textContent=l==='ar'?'English':'العربية';
+  if(save)try{localStorage.setItem('mhf-site-lang2',l)}catch(_){}}
+let saved=null;try{saved=localStorage.getItem('mhf-site-lang2')}catch(_){}
+setLang(saved||((navigator.language||'').startsWith('ar')?'ar':'en'),false);
+$('#langBtn').addEventListener('click',()=>setLang(document.documentElement.lang==='ar'?'en':'ar',true));
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const ar=document.documentElement.lang==='ar';
+  try{await navigator.clipboard.writeText(b.dataset.copy);const o=b.innerHTML;b.textContent=ar?'نُسخ ✓':'Copied ✓';setTimeout(()=>b.innerHTML=o,1500)}catch(_){}});
+</script>
+</body>
+</html>
