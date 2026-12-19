@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script>window.MHF_WEB=1;window.MHF_VER="87c9d5e966";window.MHF_HTTP_PROXY="/api/y"</script>
+<script>window.MHF_WEB=1;window.MHF_VER="afe36604d5";window.MHF_HTTP_PROXY="/api/y"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0F5A38">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -888,7 +888,7 @@ const hslHex=(h,s,l)=>{s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),
 const lum=hex=>{const c=[1,3,5].map(i=>{const v=parseInt(hex.slice(i,i+2),16)/255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
 function setScheme(m,save){if(!['auto','light','dark'].includes(m))m='auto';const R=document.documentElement;if(m==='auto')delete R.dataset.theme;else R.dataset.theme=m;
   if(save)try{localStorage.setItem('mhf-scheme',m)}catch(_){}
-  try{window.MahfazatiBridge&&MahfazatiBridge.setScheme&&MahfazatiBridge.setScheme(m)}catch(_){}
+  try{if(window.MahfazatiBridge&&MahfazatiBridge.setScheme)MahfazatiBridge.setScheme(m);else if(window.top!==window)window.top.postMessage({type:'mhf-ui',scheme:m},'https://claude.ai')}catch(_){}
   const g=$('#schemeSeg');if(g){const bs=[...g.querySelectorAll('button')];bs.forEach((b,i)=>{const on=b.dataset.s===m;b.setAttribute('aria-pressed',on);if(on)g.style.setProperty('--i',i)})}}
 (()=>{let m='auto';try{m=localStorage.getItem('mhf-scheme')||'auto'}catch(_){}
   const init=()=>{setScheme(m,false);$('#schemeSeg').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)setScheme(b.dataset.s,true)})};
@@ -900,7 +900,7 @@ function applyTheme(hex){const R=document.documentElement.style;
     R.setProperty('--acc',`light-dark(${accL},${accD})`);R.setProperty('--accink',lum(accD)>.35?'#06140d':'#ffffff')}
   try{localStorage.setItem('mhf-theme',hex)}catch(_){}
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content=hex||THEME_DEF;
-  try{window.MahfazatiBridge&&MahfazatiBridge.setBarColor&&MahfazatiBridge.setBarColor(hex)}catch(_){}
+  try{if(window.MahfazatiBridge&&MahfazatiBridge.setBarColor)MahfazatiBridge.setBarColor(hex);else if(window.top!==window)window.top.postMessage({type:'mhf-ui',bar:hex||''},'https://claude.ai')}catch(_){}
   const sw=$('#themeSw');if(sw)sw.style.background=hex||THEME_DEF;const sm=$('#sumTheme');if(sm){const p=THEME_PRESETS.find(x=>x[0].toUpperCase()===(hex||THEME_DEF).toUpperCase());sm.textContent=p?T(p[1]):(hex||THEME_DEF).toUpperCase()}}
 try{const t=localStorage.getItem('mhf-theme');if(t)applyTheme(t)}catch(_){}
 function renderThemeUI(){const cur=(cfg.theme||THEME_DEF).toUpperCase();
@@ -1511,7 +1511,7 @@ async function markDone(k){inboxDone[k]=1;{const keep=new Set([k,...inboxRows.ma
 let nativeRows=[],nativeStatus='',nativeSrc='MacroDroid';
 const smsBridge=()=>{try{return window.MahfazatiBridge&&typeof window.MahfazatiBridge.getSms==='function'?window.MahfazatiBridge:null}catch(_){return null}};
 // What became of the last message MacroDroid sent, so a stopped macro is easy to tell from a filtered message.
-function macroLine(){const b=smsBridge();if(!b||typeof b.macroLast!=='function')return'';let v='';try{v=String(b.macroLast()||'')}catch(_){return''}
+function macroLine(){const b=smsBridge();let v='';if(b&&typeof b.macroLast==='function'){try{v=String(b.macroLast()||'')}catch(_){return''}}else if(RCAPS&&typeof RCAPS.macro==='string')v=RCAPS.macro;else return'';
   if(!v)return'\n'+T('لم يرسل MacroDroid أي رسالة منذ هذا التحديث. إن كان مفعّلًا ولا تصل رسائل، راجع خطوات «إذا توقفت الرسائل» أدناه.');
   const[t,w]=v.split('|'),R={ok:'وصلت وسُجّلت في الواردة',skip:'تجاهلها التطبيق لأنها ليست عملية مالية',key:'رُفضت لأن المفتاح السري لا يطابق',rate:'رُفضت لكثرة الرسائل في دقيقة واحدة',empty:'وصلت فارغة: تأكد أن Extra باسم body يحمل نص الرسالة'};
   return'\n'+T('آخر رسالة من MacroDroid: ')+t+' · '+T(R[w]||w)}
@@ -1525,7 +1525,11 @@ function pullNativeSms(open){const b=smsBridge();if(open===true)location.hash='s
     try{if(typeof b.takeOpenSms==='function'&&b.takeOpenSms())location.hash='sms'}catch(_){}}
   else if(window.top!==window){try{window.top.postMessage({type:'mhf-sms-pull'},TOPO)}catch(_){}}}
 window.__mhfSmsPush=pullNativeSms;
-addEventListener('message',e=>{const d=e.data;if(fromTop(e)&&d&&d.type==='mhf-sms-data'){applyNative(d.rows,d.status);if(d.open)location.hash='sms'}});
+let RCAPS=null;
+addEventListener('message',e=>{const d=e.data;if(!fromTop(e)||!d)return;
+  if(d.type==='mhf-sms-data'){if(d.caps){const first=!RCAPS;RCAPS=d.caps;if(typeof RCAPS.macro==='string'){const h=$('#mkHelp');if(h)h.hidden=false}if(first&&RCAPS.gauth)setTimeout(setupSync,0)}applyNative(d.rows,d.status);if(d.open)location.hash='sms'}
+  if(d.type==='mhf-gauth-res'&&window.__mhfGAuth)window.__mhfGAuth(d.t||null,d.e||null)});
+const postTop=m=>{try{if(window.top!==window)window.top.postMessage(m,TOPO)}catch(_){}};
 $('#nativeBtn').addEventListener('click',()=>{const b=smsBridge();if(b){try{b.requestSms()}catch(_){}}else{try{window.top.postMessage({type:'mhf-sms-request'},TOPO)}catch(_){}}});
 setTimeout(pullNativeSms,400);// ---------- MacroDroid secret: only broadcasts that carry it are accepted ----------
 function renderMacroKey(){const b=smsBridge(),box=$('#mkBox');if(!b||typeof b.macroKey!=='function'){box.hidden=true;return}box.hidden=false;const hp=$('#mkHelp');if(hp)hp.hidden=typeof b.macroLast!=='function';
@@ -1682,6 +1686,8 @@ async function gsToken(interactive){if(gsTok&&Date.now()<gsTokExp)return gsTok;
       const tick=()=>{let v='';try{v=br.gauthTake()}catch(_){}if(v){try{const o=JSON.parse(v);if(o.t){gsTok=o.t;gsTokExp=Date.now()+50*60e3}res(o.t||null)}catch(_){res(null)}return}
         if(Date.now()-t0>180e3)return res(null);setTimeout(tick,400)};setTimeout(tick,400)});
     return new Promise(res=>{gsWaiter=tok=>res(tok);try{br.googleAuth(!!interactive)}catch(_){gsWaiter=null;res(null)}})}
+  if(!br&&RCAPS&&RCAPS.gauth)return new Promise(res=>{let done=false;gsWaiter=tok=>{done=true;res(tok)};postTop({type:'mhf-gauth',interactive:!!interactive});
+    setTimeout(()=>{if(!done){gsWaiter=null;res(null)}},180e3)});
   if(!interactive){const c=gsJ('mhf-sync-tok',null);if(c&&c.exp>Date.now()+60e3){gsTok=c.t;gsTokExp=c.exp;return gsTok}return null}
   try{await gsLoadGis()}catch(_){return null}
   return new Promise(res=>{const st=gsState();const tc=google.accounts.oauth2.initTokenClient({client_id:GS_WEB_ID,scope:GS_SCOPE,
@@ -1719,7 +1725,8 @@ function renderSync(busy){const box=$('#syncBox');if(!box)return;const st=gsStat
   const when=st.last?new Date(st.last).toLocaleString(LANG==='en'?'en-GB':'ar-u-nu-latn',{dateStyle:'medium',timeStyle:'short'}):'';
   $('#syncStat').textContent=busy||(st.err==='auth'?T('انتهت جلسة Google. اضغط «مزامنة الآن» للمتابعة.'):st.err==='net'?T('تعذّرت المزامنة. تأكد من الإنترنت.'):when?T('آخر مزامنة: ')+when:'');
   $('#gIn').hidden=on;$('#gSync').hidden=!on;$('#gOut').hidden=!on;$('#gIn').disabled=$('#gSync').disabled=!!busy}
-function setupSync(){const row=$('#syncRow');if(!row)return;if(!STANDALONE&&!(window.MahfazatiBridge&&typeof MahfazatiBridge.googleAuth==='function'&&typeof MahfazatiBridge.gauthTake==='function'))return;row.hidden=false;
+let syncReady=false;
+function setupSync(){const row=$('#syncRow');if(!row||syncReady)return;if(!STANDALONE&&!(window.MahfazatiBridge&&typeof MahfazatiBridge.googleAuth==='function')&&!(RCAPS&&RCAPS.gauth))return;syncReady=true;row.hidden=false;
   $('#gIn').addEventListener('click',()=>gsSync(true));$('#gSync').addEventListener('click',()=>gsSync(true));$('#gOut').addEventListener('click',gsSignOut);
   renderSync();if(gsState().email){setTimeout(()=>gsSync(false),3000);setInterval(()=>{if(document.visibilityState==='visible')gsSync(false)},5*60e3);
     document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&gsTimer){clearTimeout(gsTimer);gsTimer=null;gsSync(false)}})}}
