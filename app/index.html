@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script>window.MHF_WEB=1;window.MHF_VER="afe36604d5";window.MHF_HTTP_PROXY="/api/y"</script>
+<script>window.MHF_WEB=1;window.MHF_VER="0cf47ea38f";window.MHF_HTTP_PROXY="/api/y"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0F5A38">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -1527,21 +1527,24 @@ function pullNativeSms(open){const b=smsBridge();if(open===true)location.hash='s
 window.__mhfSmsPush=pullNativeSms;
 let RCAPS=null;
 addEventListener('message',e=>{const d=e.data;if(!fromTop(e)||!d)return;
-  if(d.type==='mhf-sms-data'){if(d.caps){const first=!RCAPS;RCAPS=d.caps;if(typeof RCAPS.macro==='string'){const h=$('#mkHelp');if(h)h.hidden=false}if(first&&RCAPS.gauth)setTimeout(setupSync,0)}applyNative(d.rows,d.status);if(d.open)location.hash='sms'}
+  if(d.type==='mhf-sms-data'){if(d.caps){const first=!RCAPS;RCAPS=d.caps;if(typeof RCAPS.macro==='string'){const h=$('#mkHelp');if(h)h.hidden=false}if(!smsBridge())try{renderMacroKey()}catch(_){}if(first&&RCAPS.gauth)setTimeout(setupSync,0)}applyNative(d.rows,d.status);if(d.open)location.hash='sms'}
   if(d.type==='mhf-gauth-res'&&window.__mhfGAuth)window.__mhfGAuth(d.t||null,d.e||null)});
 const postTop=m=>{try{if(window.top!==window)window.top.postMessage(m,TOPO)}catch(_){}};
 $('#nativeBtn').addEventListener('click',()=>{const b=smsBridge();if(b){try{b.requestSms()}catch(_){}}else{try{window.top.postMessage({type:'mhf-sms-request'},TOPO)}catch(_){}}});
 setTimeout(pullNativeSms,400);// ---------- MacroDroid secret: only broadcasts that carry it are accepted ----------
-function renderMacroKey(){const b=smsBridge(),box=$('#mkBox');if(!b||typeof b.macroKey!=='function'){box.hidden=true;return}box.hidden=false;const hp=$('#mkHelp');if(hp)hp.hidden=typeof b.macroLast!=='function';
+function mkBridge(){const b=smsBridge();if(b&&typeof b.macroKey==='function')return b;
+  if(RCAPS&&typeof RCAPS.mkey==='string')return{macroKey:()=>RCAPS.mkey,macroRejected:()=>RCAPS.rej||0,macroLast:()=>RCAPS.macro||'',
+    newMacroKey:()=>postTop({type:'mhf-mkey',op:'new'}),clearMacroKey:()=>postTop({type:'mhf-mkey',op:'off'}),relay:true};return null}
+function renderMacroKey(){const b=mkBridge(),box=$('#mkBox');if(!b||typeof b.macroKey!=='function'){box.hidden=true;return}box.hidden=false;const hp=$('#mkHelp');if(hp)hp.hidden=typeof b.macroLast!=='function';
   let k='',rj=0;try{k=b.macroKey();rj=b.macroRejected()}catch(_){}
   $('#mkBody').innerHTML=k?`<p class="note">${T('المفتاح مفعّل. لن يقبل التطبيق رسالة من MacroDroid إلا إذا حملت هذا المفتاح.')}</p>
     <p><code dir="ltr" style="font-size:15px;word-break:break-all">${esc(k)}</code> <button type="button" id="mkCopy">${T('نسخ')}</button></p>
     <ol class="note" style="padding-inline-start:20px;margin:6px 0"><li>${T('افتح الماكرو في MacroDroid ثم إجراء «Send Intent».')}</li><li>${T('أضف Extra جديداً: اكتب key في الاسم، والصق المفتاح في القيمة.')}</li><li>${T('احفظ الماكرو، ثم أرسل لنفسك رسالة تجربة.')}</li></ol>
     ${rj?`<p class="note">${T('رُفضت رسائل بلا مفتاح صحيح منذ تفعيله: ')}${rj}</p>`:''}<button type="button" id="mkOff">${T('إيقاف المفتاح')}</button>`
    :`<p class="note">${T('أي تطبيق على هاتفك يستطيع إرسال رسالة بنك مزيفة إلى محفظتي بالطريقة التي يستخدمها MacroDroid. المفتاح السري يمنع ذلك: أنشئه هنا ثم أضفه في الماكرو.')}</p><button type="button" id="mkNew">${T('إنشاء مفتاح')}</button>`}
-$('#mkBody').addEventListener('click',e=>{const b=smsBridge();if(!b)return;const id=e.target.id;
-  try{if(id==='mkNew'){b.newMacroKey();renderMacroKey()}
-    else if(id==='mkOff'){if(e.target.dataset.sure!=='1'){e.target.dataset.sure='1';e.target.textContent=T('اضغط للتأكيد');return}b.clearMacroKey();renderMacroKey()}
+$('#mkBody').addEventListener('click',e=>{const b=mkBridge();if(!b)return;const id=e.target.id;
+  try{if(id==='mkNew'){b.newMacroKey();if(!b.relay)renderMacroKey()}
+    else if(id==='mkOff'){if(e.target.dataset.sure!=='1'){e.target.dataset.sure='1';e.target.textContent=T('اضغط للتأكيد');return}b.clearMacroKey();if(!b.relay)renderMacroKey()}
     else if(id==='mkCopy'){navigator.clipboard.writeText(b.macroKey());flash(T('نُسخ المفتاح'))}}catch(_){}});
 setTimeout(renderMacroKey,600);
 let lastSmsRaw='';setInterval(()=>{const b=smsBridge();if(document.visibilityState!=='visible'||!b)return;try{const r=b.getSms(0);if(r!==lastSmsRaw){const first=!lastSmsRaw;lastSmsRaw=r;if(!first)pullNativeSms()}}catch(_){}},15000);
