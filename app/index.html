@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script>window.MHF_WEB=1;window.MHF_VER="911d5c606c";window.MHF_HTTP_PROXY="/api/y"</script>
+<script>window.MHF_WEB=1;window.MHF_VER="793a20c6cb";window.MHF_HTTP_PROXY="/api/y"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0F5A38">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -818,7 +818,7 @@ function renderSetup(){
   renderCatEdit();
   $('#mUSDSAR').value=cfg.manual.USDSAR;$('#mUSDEGP').value=cfg.manual.USDEGP;$('#mXAU').value=cfg.manual.XAU;
 }
-function fillForm(){
+function fillForm(){try{const fc=document.getElementById('fCat');if(fc)delete fc.dataset.touched}catch(_){}
   const opts=cfg.accounts.map(a=>`<option value="${esc(a.id)}">${esc(accName(a))} (${esc(unit(a))})</option>`).join('');
   const keepA=$('#fAcc').value,keepT=$('#fTo').value;$('#fAcc').innerHTML=opts;$('#fTo').innerHTML=opts;if(keepA)$('#fAcc').value=keepA;if(keepT)$('#fTo').value=keepT;
   const cats=type==='inc'?cfg.incCats:cfg.expCats,kc=$('#fCat').value;$('#fCat').innerHTML=cats.map(c=>`<option value="${esc(c)}">${esc(catName(c))}</option>`).join('');if(cats.includes(kc))$('#fCat').value=kc;
@@ -1057,8 +1057,39 @@ function accFor(p){const cash=cfg.accounts.filter(a=>a.kind==='cash');if(!cash.l
   let best=null,score=0;for(const a of cash){let s=0;const l4=String(a.last4||'').split(/[,،\s]+/).filter(x=>/^\d{3,4}$/.test(x));
     if(l4.some(x=>p.last4.some(y=>y.endsWith(x))))s+=10;if(bankWords(a).some(w=>hay.includes(w)))s+=5;if(p.cur&&a.cur===p.cur)s+=2;if(s>score){score=s;best=a}}
   return score>=2?best:null}
-function catFor(p){const m=p.mer.toLowerCase();if(m.length>2){const hit=allTx().find(t=>t.t===p.t&&t.cat&&(t.note||'').toLowerCase().includes(m.split(' ')[0]));if(hit)return hit.cat}
-  const list=p.t==='inc'?cfg.incCats:cfg.expCats;return list.includes('أخرى')&&p.t==='exp'?'أخرى':list.includes('دخل آخر')&&p.t==='inc'?'دخل آخر':list[0]}
+// ---------- category for a merchant ----------
+// 1) What you chose before for the same place wins (the latest choice, so a correction sticks).
+// 2) Otherwise a built-in list of well-known places and words picks a kind (café, restaurant, grocery…),
+//    matched onto your own category names. 3) Otherwise «أخرى».
+const MER_NOISE=/\b(riyadh|jeddah|jedda|dammam|khobar|makkah|mecca|madinah|medina|taif|abha|ksa|sa|sau|saudi|egypt|eg|cairo|giza|alex|alexandria|uae|dubai|branch|br|store|pos|llc|co|company|est|ltd|inc|the)\b|الرياض|جدة|الدمام|الخبر|مكة|المدينة|القاهرة|الجيزة|فرع|مؤسسة|شركة/g;
+function merKey(x){return String(x||'').toLowerCase().replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/[#*_\-.,:;/\\|()\[\]'"’]+/g,' ')
+  .replace(/\d+/g,' ').replace(MER_NOISE,' ').replace(/\s+/g,' ').trim().split(' ').filter(w=>w.length>1).slice(0,2).join(' ')}
+const CAT_KIND={
+  cafe:/starbucks|ستاربكس|dunkin|دانكن|tim hortons|تيم هورتنز|costa|كوستا|barns|بارنز|dr\.? ?cafe|د\.? ?كيف|half million|هاف مليون|caribou|كاريبو|arabica|ارابيكا|brew ?92|joe ?& ?the ?juice|kyan|overdose|اوفر دوز|cafe|café|coffee|كافيه|كافي|كوفي|قهوه|roaster|محمصه|espresso|latte/,
+  food:/mcdonald|ماكدونالدز|kfc|كنتاكي|burger king|برجر كنج|baik|البيك|hardee|هارديز|herfy|هرفي|kudu|كودو|shawarmer|شاورمر|maestro|مايسترو|domino|دومينوز|pizza|بيتزا|papa ?john|بابا جونز|subway|صب واي|shake shack|five guys|فايف قايز|applebee|chili'?s|texas roadhouse|nando|nandos|buffalo burger|بافلو برجر|cook ?door|كوك دور|mo'?men|مؤمن|abou tarek|ابو طارق|koshary|كشري|hungerstation|هنقرستيشن|jahez|جاهز|talabat(?! ?mart)|طلبات|mrsool|مرسول|keeta|كيتا|the chefz|ذا شفز|toyou|elmenus|otlob|restaurant|resturant|مطعم|مطاعم|grill|مشويات|burger|برجر|shawarma|شاورما|broasted|بروستد|mandi|مندي|kitchen|مطبخ|bakery|مخبز|حلويات|sweets|donut|دونات|krispy|baskin|باسكن|ice cream|ايس كريم/,
+  grocery:/panda|بنده|carrefour|كارفور|tamimi|التميمي|othaim|العثيمين|danube|الدانوب|lulu|لولو|nesto|نستو|farm superstore|المزرعه|bin dawood|بن داود|manuel|مانويل|spinneys|سبينس|seoudi|metro market|مترو ماركت|kazyon|كازيون|\boscar\b|hyperone|ninja|نينجا|\bnana\b|نعناع|breadfast|بريدفاست|\brabbit\b|talabat ?mart|instashop|supermarket|super market|سوبر ?ماركت|hypermarket|هايبر|بقاله|تموينات|grocery|ماركت|\bmart\b/,
+  transport:/uber|اوبر|careem|\bbolt\b|بولت|jeeny|جيني|indrive|swvl|سويفل|aldrees|الدريس|sasco|ساسكو|petromin|بترومين|naft|نفط|adnoc|ادنوك|total ?energies|\bshell\b|mobil\b|petrol|fuel|وقود|بنزين|محطه|gas station|parking|مواقف|saptco|سابتكو|riyadh metro|مترو|railway|قطار|salik|car wash|مغسله سيارات/,
+  bills:/\bstc\b(?! ?pay)|اس تي سي|\bzain\b|زين للاتصالات|mobily(?! ?pay)|موبايلي|\bsec\b|الكهرباء|electricity|كهرباء|\bnwc\b|المياه|water bill|internet|فاتوره|vodafone(?! ?cash)|فودافون|orange(?! ?cash)|اورنج|etisalat|اتصالات|\bwe\b telecom|telecom/,
+  health:/pharmacy|صيدليه|صيدليات|nahdi|النهدي|al ?dawaa|الدواء|whites|hospital|مستشفى|مستشفي|clinic|عياده|مجمع طبي|medical|مركز طبي|dental|اسنان|\blab\b|مختبر|el ?ezaby|العزبي|roshdy|رشدي|optic|نظارات/,
+  clothes:/shein|شي ان|namshi|نمشي|h ?& ?m|zara|زارا|centrepoint|سنتربوينت|splash|سبلاش|nike|نايكي|adidas|اديداس|fashion|ملابس|shoes|احذيه|max fashion|\bmax\b|defacto|ديفاكتو|lc ?waikiki|mango|مانجو/,
+  shopping:/amazon|امازون|\bnoon\b|ikea|ايكيا|jarir|جرير|\bextra\b|اكسترا|apple store|sharaf|b\.?tech|aliexpress|temu|تيمو|trendyol|mall|electronics|الكترونيات/,
+  subs:/netflix|نتفليكس|shahid|spotify|سبوتيفاي|anghami|انغامي|\bosn\b|disney|youtube|يوتيوب|apple\.com|icloud|google|openai|chatgpt|anthropic|claude\.ai|microsoft|adobe|canva|playstation|xbox|steam|nintendo/,
+  fun:/cinema|سينما|\bvox\b|فوكس|muvi|موفي|\bamc\b|\bempire\b|\breel\b|boulevard|بوليفارد|riyadh season|موسم الرياض|webook|ويبوك|bowling|بولينج|theme park|ملاهي|sparky|chuck e|escape room/,
+  sport:/\bgym\b|fitness|لياقه|نادي رياضي|وقت اللياقه|gold'?s gym|انيتايم|anytime fitness|نادي/,
+  travel:/saudia|السعوديه للطيران|flynas|طيران ناس|flyadeal|طيران اديل|emirates|طيران الامارات|qatar airways|egyptair|مصر للطيران|airline|طيران|booking\.com|agoda|اجودا|airbnb|almosafer|المسافر|hotel|فندق|marriott|hilton|hyatt|rotana|روتانا/,
+  edu:/udemy|coursera|school|مدرسه|university|جامعه|academy|اكاديميه|institute|معهد|course|\bbooks?\b|مكتبه/};
+const KIND_CATS={cafe:/قهو|مقهى|مقاهي|كافيه|كافي|cafe|coffee/i,food:/طعام|مطعم|مطاعم|اكل|أكل|وجبات|food|restaurant|dining|eat/i,grocery:/بقال|سوبر|تموين|مقاضي|grocer|supermarket/i,
+  transport:/مواصل|وقود|بنزين|سيار|نقل|transport|fuel|car|taxi/i,bills:/فواتير|فاتور|اتصال|جوال|كهرب|سكن|bill|utilit|phone/i,health:/صح|علاج|طب|دواء|health|medic|pharm/i,
+  clothes:/ملابس|cloth|fashion|ازياء/i,shopping:[/تسوق|shop/i,/مشتريات|purchase/i,/ملابس/i],sport:/رياض|sport|gym|لياق|fitness/i,subs:/اشتراك|subscri/i,fun:/ترفيه|سينما|نزه|fun|entertain|leisure/i,travel:/سفر|طيران|رحل|travel|flight|trip/i,edu:/تعليم|دراس|كتب|educat|school|course/i};
+const KIND_FALL={clothes:['shopping'],sport:['fun','health'],cafe:['food','fun'],subs:['fun','bills'],travel:['transport','fun'],fun:['shopping']};
+function kindOf(mer){const m=merKey(mer)?String(mer).toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه'):'';if(!m)return null;for(const k in CAT_KIND)if(CAT_KIND[k].test(m))return k;return null}
+function catOfKind(k,list){for(const kk of [k,...(KIND_FALL[k]||[])]){for(const re of [].concat(KIND_CATS[kk]||[])){const c=list.find(x=>re.test(x));if(c)return c}}return null}
+function catFor(p){const list=p.t==='inc'?cfg.incCats:cfg.expCats,key=merKey(p.mer);
+  if(key){let best=null;for(const t of allTx()){if(t.t!==p.t||!t.cat||!list.includes(t.cat))continue;const tk=merKey(t.note);if(!tk)continue;
+      if(tk===key||tk.startsWith(key+' ')||key.startsWith(tk+' ')){const w=(t.d||'')+String(t.ts||0).padStart(15,'0');if(!best||w>best.w)best={w,cat:t.cat}}}
+    if(best)return best.cat}
+  if(p.t==='exp'){const k=kindOf(p.mer);if(k){const c=catOfKind(k,list);if(c)return c}}
+  return list.includes('أخرى')&&p.t==='exp'?'أخرى':list.includes('دخل آخر')&&p.t==='inc'?'دخل آخر':list[0]}
 // The amount in the account's own currency: the deducted amount the bank stated, else today's rate.
 const inAcc=(p,a)=>p.ded&&p.ded.cur===a.cur?p.ded.amt:Math.round(conv(p.amt,p.cur,a.cur)*100)/100;
 let fromPaste=false,hlTx=null;
@@ -1070,6 +1101,10 @@ function useParsed(p,key){if(cfg.skipCard&&p.card&&!key)return $('#smsOut').text
   $('#formMsg').textContent=`${T("من رسالة البنك: ")}${fmt(p.amt)} ${p.cur||''}${p.mer?' · '+p.mer:''}${p.acc?'':''}${T(". راجع ثم احفظ.")}`;}
 
 // ---------- events ----------
+// Typing a place in the note of a new entry picks its category, until you choose one yourself.
+$('#fCat').addEventListener('change',()=>{$('#fCat').dataset.touched=1});
+$('#fNote').addEventListener('change',()=>{const c=$('#fCat');if(editing||c.dataset.touched)return;const n=$('#fNote').value.trim();if(n.length<3)return;
+  const g=catFor({t:type,mer:n});if(g&&[...c.options].some(o=>o.value===g))c.value=g});
 $('#baseSeg').addEventListener('click',e=>{const c=e.target.dataset.c;if(c&&c!==cfg.base){cfg.base=c;renderAll();saveCfg()}});
 $('#typeSeg').addEventListener('click',e=>{const t=e.target.dataset.t;if(t){type=t;fillForm()}});
 $('#txForm').addEventListener('submit',async e=>{e.preventDefault();
