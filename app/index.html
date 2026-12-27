@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script>window.MHF_WEB=1;window.MHF_VER="0024b0e807";window.MHF_HTTP_PROXY="/api/y"</script>
+<script>window.MHF_WEB=1;window.MHF_VER="62a0125aa7";window.MHF_HTTP_PROXY="/api/y"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0F5A38">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -1109,6 +1109,8 @@ function catFor(p){const list=p.t==='inc'?cfg.incCats:cfg.expCats,key=merKey(p.m
       if(tk===key||tk.startsWith(key+' ')||key.startsWith(tk+' ')){const w=(t.d||'')+String(t.ts||0).padStart(15,'0');if(!best||w>best.w)best={w,cat:t.cat}}}
     if(best)return best.cat}
   if(p.t==='exp'){const k=kindOf(p.mer);if(k){const c=catOfKind(k,list);if(c)return c}}
+  // A bank message or note that says «راتب» is a salary, so it lands in the salary category (and starts the spending period if that option is on).
+  if(p.t==='inc'&&/راتب|رواتب|salary|payroll|مسير/i.test((p.mer||'')+' '+(p.text||''))){const sc=salCat();if(sc&&list.includes(sc))return sc}
   return list.includes('أخرى')&&p.t==='exp'?'أخرى':list.includes('دخل آخر')&&p.t==='inc'?'دخل آخر':list[0]}
 // The amount in the account's own currency: the deducted amount the bank stated, else today's rate.
 const inAcc=(p,a)=>p.ded&&p.ded.cur===a.cur?p.ded.amt:Math.round(conv(p.amt,p.cur,a.cur)*100)/100;
