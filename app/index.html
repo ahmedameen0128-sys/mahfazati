@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script>window.MHF_WEB=1;window.MHF_VER="62a0125aa7";window.MHF_HTTP_PROXY="/api/y"</script>
+<script>window.MHF_WEB=1;window.MHF_VER="9c59a1de1d";window.MHF_HTTP_PROXY="/api/y"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0F5A38">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -1444,7 +1444,7 @@ function holdVal(a){let v=0;for(const h of (a.hold||[])){const x=hPrice(h);v+=h.
 const invAccs=()=>cfg.accounts.filter(a=>a.kind==='invest');
 // native fetch (the page itself cannot reach Yahoo because of browser rules)
 let httpTop=false,httpSeq=0;const httpWait={};
-window.__mhfHttp=(id,code,body)=>{const w=httpWait[id];if(w){delete httpWait[id];w(code>=200&&code<300?body:null)}};
+window.__mhfHttp=(id,code,body)=>{const w=httpWait[id];if(w){delete httpWait[id];w(code>=200&&code<300?body:null,code,body)}};
 addEventListener('message',e=>{const d=e.data;if(!fromTop(e)||!d||!d.type)return;if(/^mhf-/.test(d.type))httpTop=true;if(d.type==='mhf-http')window.__mhfHttp(d.id,d.code,d.body)});
 const directHttp=()=>{try{return window.MahfazatiBridge&&typeof window.MahfazatiBridge.httpGet==='function'?window.MahfazatiBridge:null}catch(_){return null}};
 // The Windows/web edition has no Android bridge; it reads Yahoo through the site's own small proxy instead.
@@ -1754,7 +1754,12 @@ async function gsToken(interactive){if(gsTok&&Date.now()<gsTokExp)return gsTok;
   return new Promise(res=>{const st=gsState();const tc=google.accounts.oauth2.initTokenClient({client_id:GS_WEB_ID,scope:GS_SCOPE,
     callback:r=>{if(r&&r.access_token){gsTok=r.access_token;gsTokExp=Date.now()+Math.max(60,(+r.expires_in||3600)-120)*1000;try{localStorage.setItem('mhf-sync-tok',JSON.stringify({t:gsTok,exp:gsTokExp}))}catch(_){}res(gsTok)}else res(null)},
     error_callback:()=>res(null)});tc.requestAccessToken({prompt:st.email?'':'consent',login_hint:st.email||undefined})})}
-async function gapi(tok,url,opt={}){const r=await fetch(url,{...opt,headers:{Authorization:'Bearer '+tok,...(opt.headers||{})}});if(r.status===401){gsTok=null;gsTokExp=0;try{localStorage.removeItem('mhf-sync-tok')}catch(_){}throw{auth:1}}if(!r.ok)throw{status:r.status};return r}
+// The personal edition runs inside Claude's page, which can't reach Google; the Android app makes these calls for it.
+function relayHttp(url,opt,tok){return new Promise((res,rej)=>{const id='g'+(++httpSeq);const tm=setTimeout(()=>{delete httpWait[id];rej(new TypeError('timeout'))},60000);
+  httpWait[id]=(_ok,code,body)=>{clearTimeout(tm);if(!code)return rej(new TypeError('network'));res({ok:code>=200&&code<300,status:code,text:async()=>body||'',json:async()=>JSON.parse(body||'null')})};
+  postTop({type:'mhf-http-req',id,method:opt.method||'GET',url,auth:'Bearer '+tok,ctype:(opt.headers&&opt.headers['Content-Type'])||'',body:typeof opt.body==='string'?opt.body:''})})}
+async function gapi(tok,url,opt={}){const useRelay=!STANDALONE&&RCAPS&&RCAPS.http2&&window.top!==window;
+  const r=useRelay?await relayHttp(url,opt,tok):await fetch(url,{...opt,headers:{Authorization:'Bearer '+tok,...(opt.headers||{})}});if(r.status===401){gsTok=null;gsTokExp=0;try{localStorage.removeItem('mhf-sync-tok')}catch(_){}throw{auth:1}}if(!r.ok)throw{status:r.status};return r}
 async function gsSync(interactive){if(gsBusy||!(STANDALONE||RAWDB))return;gsBusy=true;renderSync(T('جارٍ المزامنة…'));
   try{const tok=await gsToken(interactive);if(!tok){renderSync();return}
     let st=gsState();if(!st.email){try{const u=await(await gapi(tok,'https://www.googleapis.com/oauth2/v3/userinfo')).json();st={...st,email:u.email||'Google'};gsSetState({email:st.email})}catch(e){if(e.auth)throw e}}
@@ -1772,8 +1777,8 @@ async function gsSync(interactive){if(gsBusy||!(STANDALONE||RAWDB))return;gsBusy
     const body=JSON.stringify({v:1,at:Date.now(),docs:D,meta:M});
     if(!fid||JSON.stringify(R)!==JSON.stringify(D)||JSON.stringify(RM)!==JSON.stringify(M)){
       if(fid)await gapi(tok,'https://www.googleapis.com/upload/drive/v3/files/'+fid+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body});
-      else{const fd=new FormData();fd.append('metadata',new Blob([JSON.stringify({name:GS_FILE,parents:['appDataFolder']})],{type:'application/json'}));fd.append('file',new Blob([body],{type:'application/json'}));
-        await gapi(tok,'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart',{method:'POST',body:fd})}}
+      else{const bd='mhf'+Math.random().toString(36).slice(2),fd=`--${bd}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({name:GS_FILE,parents:['appDataFolder']})}\r\n--${bd}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${bd}--`;
+        await gapi(tok,'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+bd},body:fd})}}
     gsSetState({last:Date.now(),err:''});renderSync()}
   catch(e){gsSetState({err:e&&e.auth?'auth':'net'});renderSync()}
   finally{gsBusy=false}}
